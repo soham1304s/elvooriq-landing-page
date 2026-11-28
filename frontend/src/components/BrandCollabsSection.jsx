@@ -1,30 +1,39 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../utils/animations';
-import sephoraImg from '../assets/9.png';
-import spotifyImg from '../assets/10.png';
+import lifestyleImg from '../assets/9.png';
+import audioImg from '../assets/10.png';
 import './BrandCollabsSection.css';
 
-const brands = ['Apple', 'Dior', 'Chanel', 'Samsung', 'Gucci', 'Amazon', 'H&M', 'Sephora', 'Nike', 'LVMH'];
+const collaborationCategories = [
+  'Beauty & Skincare',
+  'Fashion & Apparel',
+  'Consumer Tech',
+  'Digital Apps',
+  'Lifestyle & Wellness',
+  'Gaming & Streaming',
+  'Education & Tools',
+  'D2C Brands'
+];
 
-const campaigns = [
+const collaborationFormats = [
   {
     id: 1,
-    image: sephoraImg,
-    title: 'SEPHORA × ELVOORIQ',
-    description: '12 creators, ₹2.4M campaign reach, 340% ROAS'
+    image: lifestyleImg,
+    title: 'SPONSORED INTEGRATIONS',
+    description: 'Structured short-form and long-form brand integrations aligned with creator audience fit.'
   },
   {
     id: 2,
-    image: '/campaigns/nike.png',
-    title: 'NIKE × ELVOORIQ',
-    description: '8 athletes, global campaign, 180M combined impressions'
+    image: '/pillars/brands.png',
+    title: 'CAMPAIGN COORDINATION',
+    description: 'End-to-end brief alignment, deliverable tracking, and transparent approval workflows.'
   },
   {
     id: 3,
-    image: spotifyImg,
-    title: 'SPOTIFY × ELVOORIQ',
-    description: 'Creator podcast series, 5M listeners, 6 markets'
+    image: audioImg,
+    title: 'CREATOR PARTNERSHIPS',
+    description: 'Longer-term brand collaborations designed around authentic storytelling and clear terms.'
   }
 ];
 
@@ -48,33 +57,33 @@ const BrandCollabsSection = () => {
           </motion.div>
           
           <motion.h2 variants={fadeInUp} className="brand-collabs-title">
-            500+ Global Brands.<br/>
-            <span className="title-highlight">One Trusted Network.</span>
+            Meaningful Brand Fit.<br/>
+            <span className="title-highlight">Transparent Coordination.</span>
           </motion.h2>
           
           <motion.p variants={fadeInUp} className="brand-collabs-desc">
-            From luxury houses to tech giants, we connect your creators with<br/>
-            brands that align authentically with their voice.
+            We help creators and brands connect around shared audiences,<br/>
+            clear deliverables, and respectful partnership terms.
           </motion.p>
         </motion.div>
 
-        {/* Brands Marquee */}
+        {/* Categories Marquee */}
         <div className="brands-marquee-wrapper">
           <div className="brands-marquee-track">
             <div className="brands-marquee-content">
-              {brands.map((brand, index) => (
-                <span key={`brand-1-${index}`} className="brand-name">{brand}</span>
+              {collaborationCategories.map((cat, index) => (
+                <span key={`brand-1-${index}`} className="brand-name">{cat}</span>
               ))}
             </div>
             <div className="brands-marquee-content" aria-hidden="true">
-              {brands.map((brand, index) => (
-                <span key={`brand-2-${index}`} className="brand-name">{brand}</span>
+              {collaborationCategories.map((cat, index) => (
+                <span key={`brand-2-${index}`} className="brand-name">{cat}</span>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Campaign Cards */}
+        {/* Collaboration Formats Grid */}
         <motion.div 
           className="campaign-grid"
           variants={staggerContainer}
@@ -82,11 +91,11 @@ const BrandCollabsSection = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          {campaigns.map((campaign) => (
+          {collaborationFormats.map((campaign) => (
             <motion.div variants={fadeInUp} className="campaign-card" key={campaign.id}>
               
               <div className="campaign-image-wrapper">
-                <img src={campaign.image} alt={campaign.title} className="campaign-image" />
+                <img src={campaign.image} alt={campaign.title} className="campaign-image" loading="lazy" />
               </div>
               
               <div className="campaign-content">

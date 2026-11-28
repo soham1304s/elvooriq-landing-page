@@ -205,7 +205,7 @@ const IntroLoader = ({ onComplete }) => {
                 cy="230"
                 r="210"
                 fill="none"
-                stroke="rgba(229, 193, 88, 0.25)"
+                stroke="rgba(216, 205, 232, 0.25)"
                 strokeWidth="1.5"
                 strokeDasharray="6 14 3 14"
               />
@@ -279,8 +279,8 @@ const IntroLoader = ({ onComplete }) => {
               cx="230"
               cy="230"
               r="82"
-              fill="rgba(212, 175, 55, 0.05)"
-              stroke="rgba(229, 193, 88, 0.35)"
+              fill="rgba(230, 107, 78, 0.05)"
+              stroke="rgba(216, 205, 232, 0.35)"
               strokeWidth="1.5"
               className="ring-core-pulse"
             />
@@ -361,7 +361,7 @@ const IntroLoader = ({ onComplete }) => {
               <span className="hud-percentage-metric">
                 [ {String(progress).padStart(3, '0')}% ]
               </span>
-              <span className="hud-sys-stat">SLA: <strong style={{ color: '#F5C542' }}>99.98%</strong></span>
+              <span className="hud-sys-stat">YEAR: <strong style={{ color: '#F5C542' }}>2026</strong></span>
             </div>
           </div>
         </div>

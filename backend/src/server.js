@@ -82,8 +82,13 @@ app.set('socketio', io);
 
 // Middleware
 app.use(helmet({
-  crossOriginResourcePolicy: { policy: "cross-origin" }
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  referrerPolicy: { policy: "strict-origin-when-cross-origin" }
 }));
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 
 const allowedOrigins = [
   process.env.FRONTEND_URL,
@@ -98,13 +103,14 @@ app.use(cors({
     if (!origin) return callback(null, true);
     if (
       allowedOrigins.indexOf(origin) !== -1 ||
-      origin.endsWith('.vercel.app') ||
-      origin.includes('elvooriq.com') ||
-      origin.includes('localhost')
+      origin === 'https://elvooriq.com' ||
+      origin === 'https://www.elvooriq.com' ||
+      origin.startsWith('http://localhost:') ||
+      origin.startsWith('http://127.0.0.1:')
     ) {
       return callback(null, true);
     }
-    return callback(null, true);
+    return callback(new Error('Not allowed by CORS'));
   },
   credentials: true
 }));

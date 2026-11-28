@@ -32,7 +32,7 @@
 }
 
 .services-title .title-highlight {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 /* Grid */
@@ -57,17 +57,17 @@
 
 .service-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.18);
+  border-color: rgba(230, 107, 78, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(230, 107, 78, 0.18);
 }
 
 .service-icon-wrapper {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  color: var(--color-primary, #D4AF37);
+  background-color: rgba(230, 107, 78, 0.12);
+  border: 1px solid rgba(230, 107, 78, 0.3);
+  color: var(--color-primary, var(--color-primary));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -109,7 +109,7 @@
 }
 
 .service-read-more:hover {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .arrow-icon {

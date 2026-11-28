@@ -1,82 +1,81 @@
 .split-reg-container {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   font-family: var(--font-sans);
   background-color: var(--color-bg-base);
   color: var(--color-text-main);
-  overflow: hidden;
 }
 
 /* ==================== LEFT PANEL ==================== */
 .split-reg-left {
   flex: 1;
-  background-color: var(--color-bg-card-warm);
+  background-color: var(--color-plum);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem;
+  padding: 2.5rem 3rem;
   border-right: 1px solid var(--color-border);
-  background-image: 
-    linear-gradient(rgba(26, 21, 18, 0.9), rgba(26, 21, 18, 0.95)),
-    radial-gradient(circle at top right, rgba(212, 175, 55, 0.12) 0%, transparent 60%);
+  background-image:
+    radial-gradient(circle at top right, rgba(230, 107, 78, 0.14) 0%, transparent 55%),
+    linear-gradient(155deg, #282033 0%, #19171F 100%);
+  overflow-y: auto;
 }
 
 [data-theme='light'] .split-reg-left {
-  background-color: var(--color-bg-card-warm, #F7F2E8);
-  background-image: 
-    linear-gradient(rgba(247, 242, 232, 0.92), rgba(247, 242, 232, 0.96)),
-    radial-gradient(circle at top right, rgba(201, 149, 36, 0.12) 0%, transparent 60%);
-  border-right-color: var(--color-border, #E9DFCA);
+  background-color: var(--color-ivory);
+  background-image:
+    radial-gradient(circle at top right, rgba(216, 205, 232, 0.4) 0%, transparent 60%),
+    linear-gradient(155deg, #F7F4EF 0%, #EFEBE2 100%);
+  border-right-color: var(--color-border);
 }
 
 .sr-left-content {
-  max-width: 500px;
+  max-width: 480px;
   width: 100%;
   position: relative;
   z-index: 10;
 }
 
 .sr-logo {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-text-main);
   letter-spacing: 2px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .sr-logo span {
-  color: var(--color-primary-hover);
+  color: var(--color-persimmon);
 }
 
 .sr-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  color: var(--color-primary-hover);
+  background: rgba(230, 107, 78, 0.12);
+  border: 1px solid rgba(230, 107, 78, 0.35);
+  color: var(--color-persimmon);
   padding: 6px 14px;
   border-radius: 20px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 1px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .sr-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem;
-  line-height: 1.1;
-  margin: 0 0 1rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.2vw, 2.85rem);
+  line-height: 1.15;
+  margin: 0 0 0.85rem 0;
   color: var(--color-text-main);
 }
 
 .sr-heading span {
-  color: var(--color-primary-hover);
-  text-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+  color: var(--color-persimmon);
 }
 
 .sr-desc {
@@ -103,8 +102,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(230, 107, 78, 0.1);
+  border: 1px solid rgba(230, 107, 78, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -387,7 +386,7 @@
 .sr-select:focus {
   outline: none;
   border-color: var(--color-primary-hover);
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 0 2px rgba(230, 107, 78, 0.2);
 }
 
 .sr-error {
@@ -424,7 +423,7 @@
 
 .sr-btn-next:hover {
   filter: brightness(1.1);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 6px 20px rgba(230, 107, 78, 0.35);
 }
 
 .sr-btn-next:disabled {
@@ -498,7 +497,7 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+    background-image: radial-gradient(circle at top right, rgba(230, 107, 78, 0.08) 0%, transparent 60%);
   }
   .sr-form-container {
     padding: 0;

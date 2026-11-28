@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 const authorize = require('../middlewares/rbac');
+const { verifyOnboardingAccess } = require('../middlewares/onboardingAuth');
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
@@ -218,8 +219,8 @@ const getCandidateDocumentsHandler = async (req, res) => {
   }
 };
 
-router.get('/:userId/documents', getCandidateDocumentsHandler);
-router.get('/candidate/:userId/documents', getCandidateDocumentsHandler);
+router.get('/:userId/documents', verifyOnboardingAccess, getCandidateDocumentsHandler);
+router.get('/candidate/:userId/documents', verifyOnboardingAccess, getCandidateDocumentsHandler);
 
 /**
  * @route   POST /api/candidate/:userId/upload-document
@@ -285,7 +286,7 @@ const uploadDocumentHandler = async (req, res) => {
   }
 };
 
-router.post('/:userId/upload-document', upload.single('document'), uploadDocumentHandler);
-router.post('/candidate/:userId/upload-document', upload.single('document'), uploadDocumentHandler);
+router.post('/:userId/upload-document', verifyOnboardingAccess, upload.single('document'), uploadDocumentHandler);
+router.post('/candidate/:userId/upload-document', verifyOnboardingAccess, upload.single('document'), uploadDocumentHandler);
 
 module.exports = router;

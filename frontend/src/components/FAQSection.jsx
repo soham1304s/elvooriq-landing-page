@@ -6,36 +6,32 @@ import './FAQSection.css';
 
 const faqs = [
   {
-    question: "How do I join ELVOORIQ?",
-    answer: "You can apply to join ELVOORIQ through our Creator Application portal. Our talent team reviews all applications and reaches out to creators who align with our current roster and brand partnerships strategy."
+    question: "What is ELVOORIQ and when was it launched?",
+    answer: "ELVOORIQ is a creator-focused talent management and digital creator services company launched in 2026. We work to build meaningful, transparent connections between digital creators, their communities, and aligned brands."
   },
   {
-    question: "What types of creators do you work with?",
-    answer: "We represent a diverse range of creators across lifestyle, gaming, tech, fashion, and educational niches. We look for creators with strong, engaged communities rather than just high follower counts."
+    question: "Which services does ELVOORIQ currently provide?",
+    answer: "We currently provide creator onboarding and profile review, talent representation and agreement coordination, brand collaboration intake, and creator workflow guidance. Additional tools such as our dedicated mobile studio app and automated multi-platform analytics are currently under development."
   },
   {
-    question: "How does creator management actually work?",
-    answer: "Our management acts as an extension of your team. We handle brand outreach, contract negotiation, content strategy, and administrative tasks, allowing you to focus entirely on creating high-quality content."
+    question: "How can creators apply to join ELVOORIQ?",
+    answer: "Creators can apply through our registration portal at elvooriq.com/register or reach out via our Contact page. Our team reviews applications individually based on content consistency, audience engagement, and partnership fit."
   },
   {
-    question: "What streaming platforms do you support?",
-    answer: "We support creators across all major platforms including YouTube, Twitch, TikTok, Instagram, and emerging platforms. We also help creators diversify their presence across multiple platforms."
+    question: "How can brands enquire about a collaboration?",
+    answer: "Brands can submit a collaboration inquiry using the contact form on our website or by emailing hr@elvooriq.com with campaign goals, timelines, and creator categories."
   },
   {
-    question: "How long until I see results?",
-    answer: "While every creator's journey is unique, most of our partners see significant revenue growth and brand partnership opportunities within the first 3 to 6 months of joining our network."
+    question: "Who retains ownership of creator content and intellectual property?",
+    answer: "Creators retain 100% ownership of their original content, recordings, and personal likeness. Any usage rights for brand collaborations are agreed upon explicitly on a per-campaign basis."
   },
   {
-    question: "Do you work with international creators?",
-    answer: "Yes, we represent creators globally. Our brand network is international, allowing us to connect creators with global campaigns regardless of their home country."
+    question: "Where does ELVOORIQ operate?",
+    answer: "ELVOORIQ operates from Gurugram, Haryana, India (50-1, Vishwakarma Nagar, Sector 10A, Gurugram 122001) and collaborates digitally with creators and brand partners."
   },
   {
-    question: "What are your fees?",
-    answer: "We operate on a transparent commission-based model. We only succeed when you succeed. Specific fee structures are discussed during the onboarding process based on the level of management required."
-  },
-  {
-    question: "What makes ELVOORIQ different from other agencies?",
-    answer: "Unlike traditional agencies that focus solely on transactional sponsorships, we focus on building sustainable, long-term businesses for our creators through diversified revenue streams, equity partnerships, and strategic growth."
+    question: "How do fees and commissions work?",
+    answer: "Specific management or collaboration fee structures are shared transparently during onboarding and documented in writing before any representation or campaign begins."
   }
 ];
 
@@ -49,9 +45,9 @@ const FAQSection = () => {
   return (
     <section className="faq-section" id="faq">
       <div className="faq-container container">
-        
+
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="faq-header"
           variants={staggerContainer}
           initial="hidden"
@@ -62,15 +58,15 @@ const FAQSection = () => {
             <span className="section-line"></span>
             <span className="section-subtitle">FAQ</span>
           </motion.div>
-          
+
           <motion.h2 variants={fadeInUp} className="faq-title">
-            Questions We<br/>
+            Questions We<br />
             <span className="title-highlight">Hear Most Often</span>
           </motion.h2>
         </motion.div>
 
         {/* FAQ List */}
-        <motion.div 
+        <motion.div
           className="faq-list"
           variants={staggerContainer}
           initial="hidden"
@@ -78,15 +74,15 @@ const FAQSection = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           {faqs.map((faq, index) => (
-            <motion.div 
+            <motion.div
               variants={fadeInUp}
-              className={`faq-card ${openIndex === index ? 'open' : ''}`} 
+              className={`faq-card ${openIndex === index ? 'open' : ''}`}
               key={index}
               onClick={() => toggleFAQ(index)}
             >
               <div className="faq-question-row">
                 <h4 className="faq-question">{faq.question}</h4>
-                <motion.button 
+                <motion.button
                   className="faq-toggle-btn"
                   animate={{ rotate: openIndex === index ? 45 : 0 }}
                   transition={{ duration: 0.3 }}
@@ -94,10 +90,10 @@ const FAQSection = () => {
                   <Plus size={16} />
                 </motion.button>
               </div>
-              
+
               <AnimatePresence>
                 {openIndex === index && (
-                  <motion.div 
+                  <motion.div
                     className="faq-answer-wrapper"
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}

@@ -47,12 +47,22 @@ export default function CandidateOnboardingPortal() {
     }
   }, [userId]);
 
+  const getOnboardingHeaders = () => {
+    const onboardingToken = new URLSearchParams(window.location.search).get('token');
+    const authToken = localStorage.getItem('token');
+    const headers = {};
+    if (authToken) headers.Authorization = `Bearer ${authToken}`;
+    if (onboardingToken) headers['x-onboarding-token'] = onboardingToken;
+    return headers;
+  };
+
   const loadInitialData = async () => {
     setLoading(true);
     setError('');
     try {
+      const reqHeaders = getOnboardingHeaders();
       // 1. Fetch Candidate Offer Details
-      const offerRes = await fetch(`${API_URL}/api/candidate/${userId}/offer`);
+      const offerRes = await fetch(`${API_URL}/api/candidate/${userId}/offer`, { headers: reqHeaders });
       const offerData = await offerRes.json();
       if (offerRes.ok && offerData.success) {
         setOffer(offerData.offer);
@@ -60,7 +70,7 @@ export default function CandidateOnboardingPortal() {
       }
 
       // 2. Fetch Candidate Document Verification Stats
-      const docsRes = await fetch(`${API_URL}/api/candidate/${userId}/documents`);
+      const docsRes = await fetch(`${API_URL}/api/candidate/${userId}/documents`, { headers: reqHeaders });
       const docsData = await docsRes.json();
       if (docsRes.ok && docsData.success) {
         setVerifiedCount(docsData.verifiedCount || 0);
@@ -142,7 +152,7 @@ export default function CandidateOnboardingPortal() {
 
       const res = await fetch(`${API_URL}/api/candidate/${userId}/sign-offer`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...getOnboardingHeaders() },
         body: JSON.stringify({ signatureImage })
       });
 
@@ -177,7 +187,7 @@ export default function CandidateOnboardingPortal() {
     return (
       <div className="onboard-page-wrapper" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', padding: '40px' }}>
-          <div style={{ width: '40px', height: '40px', border: '3px solid rgba(212, 175, 55, 0.3)', borderTopColor: '#D4AF37', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
+          <div style={{ width: '40px', height: '40px', border: '3px solid rgba(230, 107, 78, 0.3)', borderTopColor: '#D4AF37', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
           <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>Connecting to Onboarding Compliance Portal...</p>
         </div>
       </div>

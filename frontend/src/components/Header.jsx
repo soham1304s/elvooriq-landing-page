@@ -26,12 +26,11 @@ const Header = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Main navigation">
+          <Link to="/">Home</Link>
           <Link to="/company/about">About</Link>
           <Link to="/services/creator-management">Services</Link>
-          <Link to="/company/creator-stories">Creators</Link>
-          <Link to="/workspace-portal">Agent Portal</Link>
-          <Link to="/admin-panel">HR Admin</Link>
+          <Link to="/company/blog">Insights</Link>
           <Link to="/company/contact">Contact</Link>
         </nav>
 
@@ -52,7 +51,7 @@ const Header = () => {
           </button>
 
           <Link to="/login" className="btn-text" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
-            Enterprise Portals
+            Portal Login
           </Link>
           <Link to="/register" className="btn-primary">Become a Creator</Link>
         </div>

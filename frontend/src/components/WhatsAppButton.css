@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(230, 107, 78, 0.15);
   z-index: 9999;
   cursor: pointer;
   text-decoration: none;
@@ -19,8 +19,8 @@
 
 .whatsapp-float-btn:hover {
   transform: scale(1.08);
-  border-color: #D4AF37;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.35);
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(230, 107, 78, 0.35);
   background: #1A1512;
 }
 
@@ -43,7 +43,7 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 2px solid rgba(212, 175, 55, 0.3);
+  border: 2px solid rgba(230, 107, 78, 0.3);
   animation: whatsapp-pulse 2.2s infinite ease-out;
   pointer-events: none;
 }
@@ -65,7 +65,7 @@
   left: 72px;
   background: #141414;
   border: 1px solid #2A2520;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 15px rgba(230, 107, 78, 0.1);
   color: #F5F5F0;
   font-size: 0.82rem;
   font-weight: 600;

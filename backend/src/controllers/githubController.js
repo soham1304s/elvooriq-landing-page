@@ -2,9 +2,10 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const axios = require('axios');
 const crypto = require('crypto');
+const { getSecret } = require('../config/secrets');
 
 // Enforce AES-256 decryption keys for GITHUB token security
-const ENCRYPTION_KEY = process.env.DB_ENCRYPTION_KEY || 'default_encryption_key_32_bytes!';
+const ENCRYPTION_KEY = getSecret('DB_ENCRYPTION_KEY', 32);
 const IV_LENGTH = 16;
 
 function encryptToken(text) {

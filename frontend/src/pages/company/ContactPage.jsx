@@ -210,7 +210,7 @@ const ContactPage = () => {
             <div className="glass-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
                 <h3 className="card-title" style={{ fontSize: '1.5rem', margin: 0 }}>Gurugram Headquarters</h3>
-                <span style={{ fontSize: '0.72rem', color: '#E5C158', fontFamily: 'monospace', background: 'rgba(229,193,88,0.15)', border: '1px solid rgba(229,193,88,0.3)', padding: '3px 8px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '0.72rem', color: '#E5C158', fontFamily: 'monospace', background: 'rgba(216, 205, 232,0.15)', border: '1px solid rgba(216, 205, 232,0.3)', padding: '3px 8px', borderRadius: '6px' }}>
                   28.4504° N, 77.0097° E
                 </span>
               </div>
@@ -270,10 +270,10 @@ const ContactPage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="glass-card"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', textDecoration: 'none', padding: '20px 24px', border: '1px solid #2A2520', background: '#141414', boxShadow: '0 0 15px rgba(212, 175, 55, 0.08)' }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', textDecoration: 'none', padding: '20px 24px', border: '1px solid #2A2520', background: '#141414', boxShadow: '0 0 15px rgba(230, 107, 78, 0.08)' }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(212, 175, 55, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D4AF37' }}>
+                <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'rgba(230, 107, 78, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D4AF37' }}>
                   <Phone size={20} />
                 </div>
                 <div>
@@ -310,7 +310,7 @@ const ContactPage = () => {
 
                       <div style={{ background: '#141414', border: '1px solid #2A2520', borderRadius: '12px', padding: '16px', marginTop: '24px', textAlign: 'left' }}>
                         <span style={{ fontSize: '0.7rem', color: '#A8A29A', display: 'block', marginBottom: '4px', letterSpacing: '1px' }}>TICKET ID</span>
-                        <code style={{ fontSize: '0.8rem', color: '#D4AF37', background: 'rgba(212, 175, 55, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>{requestId}</code>
+                        <code style={{ fontSize: '0.8rem', color: '#D4AF37', background: 'rgba(230, 107, 78, 0.1)', padding: '2px 6px', borderRadius: '4px' }}>{requestId}</code>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '80px 1fr', gap: '8px', marginTop: '12px', fontSize: '0.85rem' }}>
                           <span style={{ color: '#A8A29A' }}>Partner:</span>

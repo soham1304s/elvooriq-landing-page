@@ -12,6 +12,7 @@ router.post('/register', authController.register);
 router.post('/login', authController.login);
 router.post('/logout', authController.logout);
 router.get('/me', authorize(), authController.getMe);
+router.put('/profile', authorize(), authController.updateProfile);
 
 // Session History & Telemetry
 router.get('/sessions', authorize(), authController.getUserSessions);

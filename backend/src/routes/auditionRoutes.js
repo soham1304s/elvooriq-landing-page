@@ -251,13 +251,15 @@ async function seedMockAuditionsInternal() {
  * POST /api/auditions/seed-mock
  * Explicit seed endpoint
  */
-router.post('/seed-mock', authorize(['ADMIN', 'EMPLOYEE']), async (req, res) => {
+if (process.env.NODE_ENV !== 'production') {
+  router.post('/seed-mock', authorize(['ADMIN', 'EMPLOYEE']), async (req, res) => {
   try {
     await seedMockAuditionsInternal();
     return res.status(200).json({ success: true, message: 'Mock audition tapes seeded successfully' });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
   }
-});
+  });
+}
 
 module.exports = router;

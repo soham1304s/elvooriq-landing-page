@@ -97,7 +97,7 @@ router.get('/contracts', authorize(['ADMIN', 'EMPLOYEE']), async (req, res) => {
  * GET /api/legal/contract/:id
  * Retrieves contract text and signing status for preview canvas
  */
-router.get('/contract/:id', async (req, res) => {
+router.get('/contract/:id', authorize(), async (req, res) => {
   try {
     const { id } = req.params;
     const contract = await prisma.legalContract.findUnique({
@@ -125,7 +125,7 @@ router.get('/contract/:id', async (req, res) => {
  * POST /api/legal/sign
  * Cryptographically executes a digital contract signature
  */
-router.post('/sign', async (req, res) => {
+router.post('/sign', authorize(), async (req, res) => {
   try {
     const {
       contractId,

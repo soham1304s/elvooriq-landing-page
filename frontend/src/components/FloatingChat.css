@@ -6,12 +6,12 @@
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #D4AF37 0%, #F5C542 100%);
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+  border: 1px solid rgba(230, 107, 78, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 10px 30px rgba(230, 107, 78, 0.35);
   z-index: 9999;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -19,13 +19,13 @@
 
 .floating-chat:hover {
   transform: scale(1.08);
-  box-shadow: 0 14px 35px rgba(212, 175, 55, 0.5);
-  background: linear-gradient(135deg, #F5C542 0%, #D4AF37 100%);
+  box-shadow: 0 14px 35px rgba(230, 107, 78, 0.5);
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%);
 }
 
 .floating-chat.active {
   background: #141414;
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(230, 107, 78, 0.3);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
@@ -70,7 +70,7 @@
   border-radius: 24px;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(230, 107, 78, 0.12);
   z-index: 9998;
   display: flex;
   flex-direction: column;
@@ -98,8 +98,8 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(230, 107, 78, 0.12);
+  border: 1px solid rgba(230, 107, 78, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,7 +134,7 @@
 }
 
 .sparkle-icon {
-  color: #D4AF37;
+  color: var(--color-primary);
 }
 
 .ai-chat-subtitle {
@@ -195,9 +195,9 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(212, 175, 55, 0.15);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  color: #D4AF37;
+  background: rgba(230, 107, 78, 0.15);
+  border: 1px solid rgba(230, 107, 78, 0.3);
+  color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -205,9 +205,9 @@
 }
 
 .bubble-avatar.user-avatar {
-  background: rgba(212, 175, 55, 0.2);
-  border-color: rgba(212, 175, 55, 0.4);
-  color: #F5C542;
+  background: rgba(230, 107, 78, 0.2);
+  border-color: rgba(230, 107, 78, 0.4);
+  color: var(--color-primary-hover);
 }
 
 .chat-bubble {
@@ -227,7 +227,7 @@
 }
 
 .chat-bubble.user {
-  background: linear-gradient(135deg, #D4AF37 0%, #F5C542 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
   color: #0A0A0A;
   font-weight: 600;
   border-bottom-right-radius: 4px;
@@ -259,7 +259,7 @@
 .typing-dots span {
   width: 6px;
   height: 6px;
-  background: #D4AF37;
+  background: var(--color-primary);
   border-radius: 50%;
   animation: typing-wave 1.4s infinite ease-in-out;
 }
@@ -282,7 +282,7 @@
 
 .quick-prompts-label {
   font-size: 0.72rem;
-  color: #D4AF37;
+  color: var(--color-primary);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -311,9 +311,9 @@
 }
 
 .quick-prompt-btn:hover {
-  background: rgba(212, 175, 55, 0.12);
-  border-color: rgba(212, 175, 55, 0.35);
-  color: #F5C542;
+  background: rgba(230, 107, 78, 0.12);
+  border-color: rgba(230, 107, 78, 0.35);
+  color: var(--color-primary-hover);
 }
 
 /* Input Bar */
@@ -339,8 +339,8 @@
 }
 
 .ai-chat-input:focus {
-  border-color: #D4AF37;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(230, 107, 78, 0.15);
 }
 
 .ai-chat-input::placeholder {
@@ -351,7 +351,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #D4AF37 0%, #F5C542 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
   border: none;
   color: #0A0A0A;
   display: flex;
@@ -363,7 +363,7 @@
 
 .ai-chat-send-btn:hover:not(:disabled) {
   transform: scale(1.05);
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 4px 15px rgba(230, 107, 78, 0.4);
 }
 
 .ai-chat-send-btn:disabled {

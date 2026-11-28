@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 const nodemailer = require('nodemailer');
 const authorize = require('../middlewares/rbac');
+const { signOnboardingToken, verifyOnboardingAccess } = require('../middlewares/onboardingAuth');
 const { compileOfferPDF } = require('../services/offerLetterCompiler');
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
@@ -153,9 +154,10 @@ router.post('/generate-and-send', authorize(['ADMIN']), async (req, res) => {
       }
     });
 
-    // 5. Build secure activation URL link for Candidate login
+    // 5. Build signed activation URL link for Candidate login
     const frontendBase = process.env.FRONTEND_URL || 'http://localhost:5173';
-    const activationUrl = `${frontendBase}/onboard/${candidateUser.id}`;
+    const onboardingToken = signOnboardingToken(candidateUser.id);
+    const activationUrl = `${frontendBase}/onboard/${candidateUser.id}?token=${encodeURIComponent(onboardingToken)}`;
 
     // 6. Dispatch Automated Email
     const emailHtml = `
@@ -289,8 +291,8 @@ const getCandidateOfferHandler = async (req, res) => {
   }
 };
 
-router.get('/:userId/offer', getCandidateOfferHandler);
-router.get('/candidate/:userId/offer', getCandidateOfferHandler);
+router.get('/:userId/offer', verifyOnboardingAccess, getCandidateOfferHandler);
+router.get('/candidate/:userId/offer', verifyOnboardingAccess, getCandidateOfferHandler);
 
 /**
  * @route   POST /api/candidate/:userId/sign-offer
@@ -362,7 +364,7 @@ const signOfferHandler = async (req, res) => {
   }
 };
 
-router.post('/:userId/sign-offer', signOfferHandler);
-router.post('/candidate/:userId/sign-offer', signOfferHandler);
+router.post('/:userId/sign-offer', verifyOnboardingAccess, signOfferHandler);
+router.post('/candidate/:userId/sign-offer', verifyOnboardingAccess, signOfferHandler);
 
 module.exports = router;

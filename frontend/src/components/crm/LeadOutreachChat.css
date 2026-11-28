@@ -13,9 +13,9 @@
   background: rgba(13, 17, 19, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(230, 107, 78, 0.2);
   border-radius: 16px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(230, 107, 78, 0.08);
   color: #e2e8f0;
   overflow: hidden;
   box-sizing: border-box;
@@ -45,7 +45,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #D4AF37;
+  color: var(--color-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -65,8 +65,8 @@
 }
 
 .omni-leads-search:focus {
-  border-color: #D4AF37;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(230, 107, 78, 0.25);
 }
 
 .omni-leads-scroll {
@@ -89,14 +89,14 @@
 }
 
 .omni-lead-item:hover {
-  background: rgba(212, 175, 55, 0.08);
-  border-color: rgba(212, 175, 55, 0.25);
+  background: rgba(230, 107, 78, 0.08);
+  border-color: rgba(230, 107, 78, 0.25);
 }
 
 .omni-lead-item.selected {
-  background: rgba(212, 175, 55, 0.16);
-  border-color: #D4AF37;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+  background: rgba(230, 107, 78, 0.16);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(230, 107, 78, 0.2);
 }
 
 .omni-lead-item-top {
@@ -193,9 +193,9 @@
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: rgba(212, 175, 55, 0.15);
-  color: #F5C542;
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(230, 107, 78, 0.15);
+  color: var(--color-primary-hover);
+  border: 1px solid rgba(230, 107, 78, 0.35);
 }
 
 .omni-messages-stream {
@@ -248,11 +248,11 @@
 }
 
 .omni-msg-wrapper.outbound .omni-msg-bubble {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(20, 184, 166, 0.2));
+  background: linear-gradient(135deg, rgba(230, 107, 78, 0.3), rgba(20, 184, 166, 0.2));
   border: 1px solid rgba(255, 255, 255, 0.45);
   color: #f0fdfa;
   border-bottom-right-radius: 2px;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 4px 15px rgba(230, 107, 78, 0.15);
 }
 
 .omni-msg-wrapper.inbound .omni-msg-bubble {
@@ -302,8 +302,8 @@
 }
 
 .omni-textarea:focus {
-  border-color: #D4AF37;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(230, 107, 78, 0.2);
 }
 
 .omni-input-actions {
@@ -323,7 +323,7 @@
 }
 
 .omni-dispatch-btn {
-  background: linear-gradient(135deg, #D4AF37, #F5C542);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
   color: #ffffff;
   border: none;
   padding: 6px 16px;
@@ -334,7 +334,7 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 0 12px rgba(230, 107, 78, 0.3);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -342,9 +342,9 @@
 }
 
 .omni-dispatch-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #D4AF37, #F5C542);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
   transform: translateY(-1px);
-  box-shadow: 0 0 22px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 22px rgba(230, 107, 78, 0.5);
 }
 
 .omni-dispatch-btn:disabled {
@@ -396,15 +396,15 @@
 }
 
 .omni-channel-btn:hover {
-  border-color: #D4AF37;
+  border-color: var(--color-primary);
   color: #f1f5f9;
 }
 
 .omni-channel-btn.active {
-  background: rgba(212, 175, 55, 0.2);
-  border-color: #D4AF37;
-  color: #F5C542;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+  background: rgba(230, 107, 78, 0.2);
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
+  box-shadow: 0 0 10px rgba(230, 107, 78, 0.25);
 }
 
 .omni-templates-list {
@@ -424,19 +424,19 @@
 }
 
 .omni-template-card:hover {
-  border-color: rgba(212, 175, 55, 0.4);
-  background: rgba(212, 175, 55, 0.05);
+  border-color: rgba(230, 107, 78, 0.4);
+  background: rgba(230, 107, 78, 0.05);
 }
 
 .omni-template-card.selected {
-  border-color: #D4AF37;
-  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--color-primary);
+  background: rgba(230, 107, 78, 0.12);
 }
 
 .omni-template-title {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #F5C542;
+  color: var(--color-primary-hover);
   margin-bottom: 3px;
 }
 
@@ -490,7 +490,7 @@
 }
 
 .omni-simulate-btn:hover {
-  background: rgba(212, 175, 55, 0.1);
-  border-color: #D4AF37;
-  color: #F5C542;
+  background: rgba(230, 107, 78, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
 }

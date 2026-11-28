@@ -35,7 +35,7 @@
 
 .contact-title .title-highlight {
   color: var(--color-primary-hover);
-  text-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+  text-shadow: 0 0 25px rgba(230, 107, 78, 0.25);
 }
 
 /* Content Grid */
@@ -105,7 +105,7 @@
   outline: none;
   background-color: var(--color-bg-card-warm);
   border-color: var(--color-primary-hover);
-  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 4px rgba(230, 107, 78, 0.15);
 }
 
 .submit-btn {
@@ -128,7 +128,7 @@
 .submit-btn:hover {
   filter: brightness(1.1);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 10px 25px rgba(230, 107, 78, 0.35);
 }
 
 .btn-icon {
@@ -155,7 +155,7 @@
 }
 
 .info-card:hover {
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 8px 25px rgba(230, 107, 78, 0.12);
   border-color: var(--color-border-glow);
   transform: translateY(-2px);
 }
@@ -178,15 +178,15 @@
 }
 
 .info-icon-wrapper.email {
-  background-color: rgba(212, 175, 55, 0.1);
+  background-color: rgba(230, 107, 78, 0.1);
   color: var(--color-primary-hover);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(230, 107, 78, 0.25);
 }
 
 .info-icon-wrapper.instagram {
-  background-color: rgba(212, 175, 55, 0.1);
+  background-color: rgba(230, 107, 78, 0.1);
   color: var(--color-primary-hover);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(230, 107, 78, 0.25);
 }
 
 .info-text {
@@ -249,8 +249,8 @@
   height: 100%;
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(212, 175, 55, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(230, 107, 78, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 107, 78, 0.07) 1px, transparent 1px);
 }
 
 /* Light Theme Overrides */
@@ -316,7 +316,7 @@
   transform: translate(-50%, -50%);
   width: 65px;
   height: 65px;
-  background-color: rgba(212, 175, 55, 0.25);
+  background-color: rgba(230, 107, 78, 0.25);
   border-radius: 50%;
   animation: pulse 2s infinite ease-in-out;
   z-index: 1;

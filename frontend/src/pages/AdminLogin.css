@@ -17,7 +17,7 @@
   transform: translate(-50%, -50%);
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(230, 107, 78, 0.12) 0%, transparent 60%);
   pointer-events: none;
   z-index: 0;
 }
@@ -98,7 +98,7 @@
 
 .admin-input-group input:focus {
   border-color: var(--color-primary-hover);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 3px rgba(230, 107, 78, 0.15);
 }
 
 .admin-login-btn {
@@ -112,13 +112,13 @@
   margin-top: 1rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 4px 14px rgba(230, 107, 78, 0.3);
 }
 
 .admin-login-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 6px 20px rgba(230, 107, 78, 0.45);
 }
 
 @media (max-width: 480px) {

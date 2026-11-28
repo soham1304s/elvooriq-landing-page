@@ -36,7 +36,7 @@ export default function FranchiseGuildManager() {
   const fetchTenants = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/franchise/tenants', { headers });
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/franchise/tenants`, { headers });
       if (res.data.success) {
         setTenants(res.data.tenants);
       }
@@ -51,7 +51,7 @@ export default function FranchiseGuildManager() {
     const nextStatus = currentStatus === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
     try {
       const res = await axios.patch(
-        `http://localhost:5000/api/franchise/tenants/${tenantId}/status`,
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/franchise/tenants/${tenantId}/status`,
         { status: nextStatus },
         { headers }
       );
@@ -67,7 +67,7 @@ export default function FranchiseGuildManager() {
     e.preventDefault();
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/franchise/tenants',
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/franchise/tenants`,
         { name, code, region, currency },
         { headers }
       );

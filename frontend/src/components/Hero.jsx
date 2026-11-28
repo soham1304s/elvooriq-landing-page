@@ -45,51 +45,46 @@ const Hero = ({ animateHero }) => {
             {/* Top Pill Badge */}
             <motion.div variants={fadeInUp} className="hero-badge">
               <Sparkles size={15} className="badge-icon" />
-              <span>PREMIER CREATOR MANAGEMENT AGENCY</span>
+              <span>ELVOORIQ · LAUNCHED 2026</span>
             </motion.div>
 
             {/* Main Hero Title */}
             <motion.h1 variants={fadeInUp} className="hero-title">
-              Building the<br />
-              Next Generation<br />
-              of <span className="title-accent">Digital Talent</span>
+              Ideas deserve<br />
+              a <span className="title-accent">bigger stage.</span>
             </motion.h1>
 
             {/* Hero Subtitle */}
             <motion.p variants={fadeInUp} className="hero-subtitle">
-              We help creators grow through talent management, live<br className="desktop-br" />
-              streaming, strategic partnerships and brand collaborations.
+              Exploring the intersection of creators, digital culture<br className="desktop-br" />
+              and meaningful brand relationships.
             </motion.p>
 
-            {/* CTA Buttons: Become a Creator + Watch Video */}
+            {/* CTA Buttons: Discover Elvooriq + Start a conversation */}
             <motion.div variants={fadeInUp} className="hero-buttons">
-              <Link to="/login" className="btn-primary btn-large">
-                <span>Become a Creator</span>
+              <a href="#about" className="btn-primary btn-large">
+                <span>Discover Elvooriq</span>
                 <ArrowRight size={18} className="btn-icon" />
-              </Link>
+              </a>
 
-              <button 
-                type="button"
-                onClick={() => setIsVideoModalOpen(true)}
+              <a
+                href="#contact"
                 className="btn-watch-video btn-large"
-                aria-label="Watch Introduction Video"
+                style={{ textDecoration: 'none' }}
               >
-                <span className="play-icon-circle">
-                  <Play size={14} fill="currentColor" />
-                </span>
-                <span>Watch Video</span>
-              </button>
+                <span>Start a conversation</span>
+              </a>
             </motion.div>
 
-            {/* 4 Feature Badges Row (Grow, Partner, Maximize, Support) */}
+            {/* 4 Capability Pills Row */}
             <motion.div variants={fadeInUp} className="hero-feature-pills">
               <div className="feature-pill-card">
                 <div className="pill-icon-wrap">
                   <TrendingUp size={16} />
                 </div>
                 <div className="pill-text-wrap">
-                  <span className="pill-title">Grow</span>
-                  <span className="pill-desc">Your Audience</span>
+                  <span className="pill-title">Creator</span>
+                  <span className="pill-desc">Onboarding</span>
                 </div>
               </div>
 
@@ -98,8 +93,8 @@ const Hero = ({ animateHero }) => {
                   <Users size={16} />
                 </div>
                 <div className="pill-text-wrap">
-                  <span className="pill-title">Partner</span>
-                  <span className="pill-desc">with Brands</span>
+                  <span className="pill-title">Brand</span>
+                  <span className="pill-desc">Alignment</span>
                 </div>
               </div>
 
@@ -108,8 +103,8 @@ const Hero = ({ animateHero }) => {
                   <Rocket size={16} />
                 </div>
                 <div className="pill-text-wrap">
-                  <span className="pill-title">Maximize</span>
-                  <span className="pill-desc">Your Revenue</span>
+                  <span className="pill-title">Clear</span>
+                  <span className="pill-desc">Agreements</span>
                 </div>
               </div>
 
@@ -118,22 +113,16 @@ const Hero = ({ animateHero }) => {
                   <ShieldCheck size={16} />
                 </div>
                 <div className="pill-text-wrap">
-                  <span className="pill-title">Full-Stack</span>
-                  <span className="pill-desc">Creator Support</span>
+                  <span className="pill-title">Creator IP</span>
+                  <span className="pill-desc">Ownership</span>
                 </div>
               </div>
             </motion.div>
 
-            {/* Creator Social Proof Stack */}
+            {/* Creator Focus Note */}
             <motion.div variants={fadeInUp} className="hero-social-proof">
-              <div className="avatar-stack">
-                <img src="/creators/creator_1.webp" alt="Creator" className="stack-avatar" />
-                <img src="/creators/somya_gupta.webp" alt="Creator" className="stack-avatar" />
-                <img src="/creators/creator_2.webp" alt="Creator" className="stack-avatar" />
-                <img src="/creators/kritika_khurana.webp" alt="Creator" className="stack-avatar" />
-              </div>
-              <p className="social-proof-text">
-                Join thousands of creators shaping the future with <strong className="brand-emphasis">Elvooriq</strong>
+              <p className="social-proof-text" style={{ margin: 0 }}>
+                Launched in 2026 to connect creators, digital communities, and brands with <strong className="brand-emphasis">Elvooriq</strong>.
               </p>
             </motion.div>
 
@@ -151,7 +140,7 @@ const Hero = ({ animateHero }) => {
 
         </div>
 
-        {/* 5-Column Stats Banner */}
+        {/* 5-Column Highlights Banner */}
         <motion.div
           className="hero-stats"
           variants={staggerContainer}
@@ -164,8 +153,8 @@ const Hero = ({ animateHero }) => {
               <Bell size={18} className="stat-col-icon" />
             </div>
             <div className="stat-content-box">
-              <h3 className="stat-value">1,500<span className="stat-plus">+</span></h3>
-              <p className="stat-label">CREATORS MANAGED</p>
+              <h3 className="stat-value">2026</h3>
+              <p className="stat-label">FOUNDED IN</p>
             </div>
           </motion.div>
 
@@ -177,8 +166,8 @@ const Hero = ({ animateHero }) => {
               <Eye size={18} className="stat-col-icon" />
             </div>
             <div className="stat-content-box">
-              <h3 className="stat-value">65M<span className="stat-plus">+</span></h3>
-              <p className="stat-label">VIEWS GENERATED</p>
+              <h3 className="stat-value">100%</h3>
+              <p className="stat-label">CREATOR IP RIGHTS</p>
             </div>
           </motion.div>
 
@@ -190,8 +179,8 @@ const Hero = ({ animateHero }) => {
               <Users size={18} className="stat-col-icon" />
             </div>
             <div className="stat-content-box">
-              <h3 className="stat-value">32<span className="stat-plus">+</span></h3>
-              <p className="stat-label">BRAND PARTNERS</p>
+              <h3 className="stat-value">1:1</h3>
+              <p className="stat-label">DIRECT ONBOARDING</p>
             </div>
           </motion.div>
 
@@ -203,8 +192,8 @@ const Hero = ({ animateHero }) => {
               <Heart size={18} className="stat-col-icon" />
             </div>
             <div className="stat-content-box">
-              <h3 className="stat-value">96<span className="stat-plus">%</span></h3>
-              <p className="stat-label">SATISFACTION RATE</p>
+              <h3 className="stat-value">4</h3>
+              <p className="stat-label">SERVICE PILLARS</p>
             </div>
           </motion.div>
 
@@ -218,15 +207,15 @@ const Hero = ({ animateHero }) => {
             <ul className="stat-highlights-list">
               <li>
                 <span className="bullet-dot"></span>
-                <span>Global Reach</span>
+                <span>Creator-First Terms</span>
               </li>
               <li>
                 <span className="bullet-dot"></span>
-                <span>Creator-First Technology</span>
+                <span>Transparent Workflows</span>
               </li>
               <li>
                 <span className="bullet-dot"></span>
-                <span>Trusted by Top Brands</span>
+                <span>Brand Alignment</span>
               </li>
             </ul>
           </motion.div>

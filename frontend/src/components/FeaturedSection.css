@@ -34,7 +34,7 @@
 }
 
 .featured-title .title-highlight {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .view-all-link {
@@ -50,7 +50,7 @@
 }
 
 .view-all-link:hover {
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
 }
 
 .view-all-link .arrow-icon {
@@ -82,8 +82,8 @@
 
 .featured-card:hover {
   transform: translateY(-10px);
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
+  border-color: rgba(230, 107, 78, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 20px rgba(230, 107, 78, 0.15);
 }
 
 [data-theme='light'] .featured-card {

@@ -93,20 +93,20 @@ export const servicesDetails = [
     id: 'brand-collaborations',
     title: 'Brand Collaborations',
     badge: 'BRAND PARTNERSHIPS',
-    subtitle: 'Curated brand deals with 500+ premium partners across fashion, beauty, tech, wellness, and lifestyle.',
-    stat: '500+ Active Premium Brand Partners',
+    subtitle: 'Connecting creators with aligned brand sponsors across fashion, beauty, tech, wellness, and lifestyle.',
+    stat: 'Structured Partnership Workflow',
     iconName: 'Handshake',
-    overview: 'We connect creators with high-paying, vetted brand sponsors that align with your values and audience demographics. Enjoy guaranteed payment terms, creative freedom, and frictionless campaign execution.',
+    overview: 'We connect creators with brand sponsors that align with their values and audience. Our focus is clear deliverables, fair commercial terms, and organized campaign execution.',
     features: [
       {
         iconName: 'Globe',
-        title: 'Algorithmic Brand Matching',
-        description: 'Data-driven matching connecting your exact audience demographics with premium global advertisers.'
+        title: 'Audience-Fit Brand Matching',
+        description: 'Matching your content niche and audience profile with relevant brand collaboration opportunities.'
       },
       {
         iconName: 'DollarSign',
-        title: 'Guaranteed Escrow Payments',
-        description: 'No more chasing unpaid invoices. All campaign payments are secured upfront in escrow and paid on schedule.'
+        title: 'Clear Payment Milestones',
+        description: 'Documented deliverable schedules, transparent payment terms, and structured invoice tracking.'
       },
       {
         iconName: 'Briefcase',
@@ -227,16 +227,16 @@ export const servicesDetails = [
   {
     id: 'digital-marketing',
     title: 'Digital Marketing',
-    badge: 'CAMPAIGN EXECUTION',
-    subtitle: 'Multi-channel campaigns spanning social media, email, paid media, and SEO with luxury-grade production values.',
-    stat: '10M+ Monthly Impression Reach',
+    badge: 'CAMPAIGN COORDINATION',
+    subtitle: 'Structured digital campaign planning across social channels, email, and search discoverability.',
+    stat: 'Transparent Campaign Planning',
     iconName: 'Megaphone',
-    overview: 'Supercharge your visibility through targeted digital advertising, viral promotional campaigns, and high-ranking SEO strategies designed to bring fresh eyeballs to your brand every single day.',
+    overview: 'Practical campaign coordination, SEO hygiene, and audience-building workflows designed to help creators grow sustainably.',
     features: [
       {
         iconName: 'Target',
-        title: 'Paid Ad Scaling',
-        description: 'Hyper-targeted Meta, YouTube, and Google campaigns driving qualified fans directly to your channels.'
+        title: 'Audience & Channel Alignment',
+        description: 'Structuring content calendars and campaign launches around your core audience.'
       },
       {
         iconName: 'Search',
@@ -261,11 +261,10 @@ export const servicesDetails = [
       { step: '04', title: 'Subscriber Nurturing', desc: 'Engaging fans via automated email updates and exclusive content access.' }
     ],
     deliverables: [
-      'Custom Video & Banner Ad Assets',
-      'Meta & YouTube Ad Campaign Management',
-      'Channel SEO Optimization Sheet',
-      'Email Newsletter System Setup',
-      'Real-Time Impression & ROAS Dashboard'
+      'Campaign Brief & Asset Checklist',
+      'Channel SEO & Metadata Review',
+      'Newsletter & Community Funnel Setup',
+      'Post-Campaign Summary Report'
     ],
     ctaText: 'Launch Marketing Campaign'
   },
@@ -363,8 +362,8 @@ export const servicesDetails = [
     id: 'live-streaming',
     title: 'Live Streaming',
     badge: 'LIVE OPERATIONS',
-    subtitle: 'End-to-end streaming operations from scheduling to real-time moderation, analytics, and simulcast infrastructure.',
-    stat: '99.9% Stream Uptime Guarantee',
+    subtitle: 'Live streaming workflow support including scheduling, setup checklists, and post-stream review.',
+    stat: 'Creator Live Support',
     iconName: 'Radio',
     overview: 'Run flawless, professional live streams with dedicated operational support. We provide trained chat moderators, real-time clip editors, interactive broadcast overlays, and post-stream analytics.',
     features: [

@@ -43,7 +43,7 @@ export default function ContractSigningCanvas({ candidate, onClose, onSignedSucc
     setErrorMsg('');
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/legal/generate',
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/legal/generate`,
         {
           employeeName: signerName || candidate?.fullName || 'Creator Talent',
           jobTitle,
@@ -146,7 +146,7 @@ export default function ContractSigningCanvas({ candidate, onClose, onSignedSucc
 
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/legal/sign',
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/legal/sign`,
         {
           contractId: contractData.id,
           signerName,

@@ -1,5 +1,6 @@
 const geoip = require('geoip-lite');
 const jwt = require('jsonwebtoken');
+const { getSecret } = require('../config/secrets');
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
@@ -25,7 +26,7 @@ const geoIPLock = async (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret_for_local_testing_only');
+    const decoded = jwt.verify(token, getSecret('JWT_SECRET'));
     
     // Extract Client Network Coordinates
     const rawIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1';

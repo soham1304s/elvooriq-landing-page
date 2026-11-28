@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /admin-legacy
+Disallow: /admin/login
+Disallow: /workspace-portal
+Disallow: /onboard/
+Disallow: /api/
+
+Sitemap: https://www.elvooriq.com/sitemap.xml

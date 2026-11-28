@@ -7,43 +7,9 @@ import StoryModal from './StoryModal';
 import './SuccessStoriesSection.css';
 
 const SuccessStoriesSection = () => {
-  const [stories, setStories] = useState(fallbackStories);
-  const [activeStoryId, setActiveStoryId] = useState('aishwarya');
+  const [stories] = useState(fallbackStories);
+  const [activeStoryId, setActiveStoryId] = useState(fallbackStories[0].id);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  useEffect(() => {
-    const fetchStories = async () => {
-      try {
-        const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5000';
-        const res = await fetch(`${API_URL}/api/case-studies`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.caseStudies && data.caseStudies.length > 0) {
-            // Merge with local fallback images and strategies
-            const merged = data.caseStudies.map((cs, idx) => {
-              const fallback = fallbackStories.find(f => 
-                (cs.name && f.name.toLowerCase().includes(cs.name.toLowerCase().split(' ')[0])) ||
-                (cs.id && f.id === cs.id)
-              ) || fallbackStories[idx] || fallbackStories[0];
-              return {
-                ...fallback,
-                ...cs,
-                id: cs.id || fallback.id,
-                category: cs.nicheCategory || cs.category || fallback.category,
-                image: fallback.image,
-                objectPosition: fallback.objectPosition || '50% 15%'
-              };
-            });
-            setStories(merged);
-            setActiveStoryId(merged[0].id);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to fetch case studies, using verified records:', err);
-      }
-    };
-    fetchStories();
-  }, []);
 
   const activeStoryIndex = stories.findIndex(story => story.id === activeStoryId);
   const activeStory = stories[activeStoryIndex >= 0 ? activeStoryIndex : 0] || fallbackStories[0];
@@ -73,11 +39,11 @@ const SuccessStoriesSection = () => {
           <motion.div variants={fadeInUp} className="success-header-left">
             <div className="section-header">
               <span className="section-line"></span>
-              <span className="section-subtitle">SUCCESS STORIES</span>
+              <span className="section-subtitle">HOW IT WORKS</span>
             </div>
             <h2 className="success-title">
-              The Transformation<br/>
-              <span className="title-highlight">Is Real</span>
+              Structured Creator<br/>
+              <span className="title-highlight">Workflow</span>
             </h2>
           </motion.div>
           

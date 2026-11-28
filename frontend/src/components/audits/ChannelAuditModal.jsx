@@ -115,7 +115,7 @@ export default function ChannelAuditModal({ creator, onClose, onAuditSubmitted }
         {/* Content */}
         <form onSubmit={handleSubmit} className="audit-modal-content">
           {successNotice && (
-            <div style={{ background: 'rgba(212, 175, 55,0.2)', border: '1px solid #D4AF37', color: '#F5C542', padding: '12px 16px', borderRadius: '10px', fontSize: '0.85rem' }}>
+            <div style={{ background: 'rgba(230, 107, 78,0.2)', border: '1px solid #D4AF37', color: '#F5C542', padding: '12px 16px', borderRadius: '10px', fontSize: '0.85rem' }}>
               ✓ {successNotice}
             </div>
           )}

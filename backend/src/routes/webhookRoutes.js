@@ -3,6 +3,7 @@ const router = express.Router();
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 const verifyWebhookSignature = require('../middlewares/webhookVerify');
+const authorize = require('../middlewares/rbac');
 
 /**
  * Handle Stream lifecycle state webhook notifications from external streaming platforms.
@@ -191,7 +192,7 @@ router.post('/platform-stream-status', verifyWebhookSignature, async (req, res) 
 /**
  * Endpoint to fetch active streams across all creators or for a workspace
  */
-router.get('/active', async (req, res) => {
+router.get('/active', authorize(['ADMIN', 'EMPLOYEE', 'CREATOR']), async (req, res) => {
   try {
     const activeStreams = await prisma.streamLog.findMany({
       where: { isLive: true },
@@ -218,7 +219,7 @@ router.get('/active', async (req, res) => {
 /**
  * Endpoint to fetch historical streams for a creator
  */
-router.get('/history/:creatorId', async (req, res) => {
+router.get('/history/:creatorId', authorize(['ADMIN', 'EMPLOYEE', 'CREATOR']), async (req, res) => {
   try {
     const { creatorId } = req.params;
     const history = await prisma.streamLog.findMany({

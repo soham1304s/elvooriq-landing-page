@@ -53,7 +53,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   text-transform: uppercase;
 }
 
@@ -61,23 +61,23 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-primary, #D4AF37);
-  box-shadow: 0 0 10px #D4AF37;
+  background-color: var(--color-primary, var(--color-primary));
+  box-shadow: 0 0 10px var(--color-primary);
   animation: pulse-dot 2s infinite;
 }
 
 @keyframes pulse-dot {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+    box-shadow: 0 0 0 0 rgba(230, 107, 78, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(212, 175, 55, 0);
+    box-shadow: 0 0 0 8px rgba(230, 107, 78, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+    box-shadow: 0 0 0 0 rgba(230, 107, 78, 0);
   }
 }
 
@@ -106,7 +106,7 @@
   padding: 0.6rem 1.25rem;
   background: rgba(26, 21, 18, 0.85);
   border: 1px solid var(--color-border, #2A2520);
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   border-radius: 9999px;
   font-size: 0.84rem;
   font-weight: 600;
@@ -126,11 +126,11 @@
 }
 
 .add-creator-btn-small:hover {
-  background: rgba(212, 175, 55, 0.15);
-  border-color: var(--color-primary-hover, #F5C542);
+  background: rgba(230, 107, 78, 0.15);
+  border-color: var(--color-primary-hover, var(--color-primary-hover));
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 6px 20px rgba(230, 107, 78, 0.3);
 }
 
 [data-theme='light'] .add-creator-btn-small:hover {
@@ -198,8 +198,8 @@
 
 .creator-card:hover {
   transform: translateY(-8px) scale(1.02);
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: 0 20px 45px -4px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.2);
+  border-color: rgba(230, 107, 78, 0.45);
+  box-shadow: 0 20px 45px -4px rgba(0, 0, 0, 0.9), 0 0 25px rgba(230, 107, 78, 0.2);
 }
 
 /* Card Image Wrap */
@@ -243,9 +243,9 @@
 }
 
 .badge-fashion {
-  background: rgba(212, 175, 55, 0.2);
-  color: var(--color-primary-hover, #F5C542);
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(230, 107, 78, 0.2);
+  color: var(--color-primary-hover, var(--color-primary-hover));
+  border: 1px solid rgba(230, 107, 78, 0.45);
 }
 
 .badge-beauty {
@@ -330,7 +330,7 @@
   justify-content: center;
   width: 17px;
   height: 17px;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   flex-shrink: 0;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
 }
@@ -350,7 +350,7 @@
 }
 
 .creator-platform {
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
   font-weight: 600;
   font-size: 0.82rem;
   white-space: nowrap;
@@ -406,11 +406,11 @@
 }
 
 .creator-card:hover .creator-action-btn {
-  background: var(--color-primary, #D4AF37);
+  background: var(--color-primary, var(--color-primary));
   color: #0A0A0A;
-  border-color: var(--color-primary, #D4AF37);
+  border-color: var(--color-primary, var(--color-primary));
   transform: scale(1.08);
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 16px rgba(230, 107, 78, 0.5);
 }
 
 .creator-card:hover .creator-action-btn svg {

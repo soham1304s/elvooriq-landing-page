@@ -38,7 +38,7 @@
 }
 
 .success-title .title-highlight {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 /* Toggle Pills */
@@ -69,7 +69,7 @@
 }
 
 .toggle-pill.active {
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
   color: #0A0A0A;
   font-weight: 700;
 }
@@ -105,7 +105,7 @@
   position: absolute;
   top: 1.5rem;
   right: 1.5rem;
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
   color: #0A0A0A;
   font-size: 0.75rem;
   font-weight: 700;
@@ -125,7 +125,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   margin-bottom: 0.5rem;
 }
 
@@ -166,7 +166,7 @@
 .after-card {
   background-color: var(--color-bg-card, #141414);
   border: 1px solid var(--color-border, #2A2520);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 15px rgba(230, 107, 78, 0.12);
 }
 
 .comp-header {
@@ -183,7 +183,7 @@
 }
 
 .after-card .comp-header {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .dot {
@@ -197,7 +197,7 @@
 }
 
 .dot-green {
-  background-color: var(--color-primary, #D4AF37);
+  background-color: var(--color-primary, var(--color-primary));
 }
 
 .comp-stats {
@@ -284,7 +284,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  border-left: 2px solid var(--color-primary, #D4AF37);
+  border-left: 2px solid var(--color-primary, var(--color-primary));
   padding-left: 1.5rem;
 }
 
@@ -302,7 +302,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
   color: #0A0A0A;
   border: none;
   padding: 0.75rem 1.6rem;
@@ -311,13 +311,13 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 4px 14px rgba(230, 107, 78, 0.35);
 }
 
 .read-story-btn:hover {
-  background: var(--color-gold-gradient-hover, linear-gradient(135deg, #F5C542 0%, #D4AF37 100%));
+  background: var(--color-gold-gradient-hover, linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary) 100%));
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 6px 20px rgba(230, 107, 78, 0.5);
 }
 
 /* Responsive */

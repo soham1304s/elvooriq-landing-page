@@ -1,33 +1,49 @@
 import React from 'react';
 import PageLayout from '../../components/PageLayout';
-import { Heart, Globe, Sparkles, Shield, Trophy, ArrowRight } from 'lucide-react';
+import { Compass, Layers, ShieldCheck, MessageSquare, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import '../PageStyles.css';
 
 const AboutUsPage = () => {
-  const values = [
-    { icon: <Heart size={28} />, title: "Empowering Female Voice", desc: "Building an inclusive ecosystem where female digital creators have full control over their agency, safety, and earnings." },
-    { icon: <Globe size={28} />, title: "Global Talent Reach", desc: "Representing creators across North America, Europe, Asia, and Latin America in gaming, tech, beauty, and digital art." },
-    { icon: <Shield size={28} />, title: "Creator Safety First", desc: "Pioneering AI moderation tools, legal defense, and mental health support systems for online talent." },
-    { icon: <Trophy size={28} />, title: "Excellence & Growth", desc: "Delivering multi-platform audience growth, record-breaking brand partnerships, and long-term wealth creation." }
+  const pillars = [
+    {
+      icon: <Compass size={28} />,
+      title: "Launched in 2026",
+      desc: "Elvooriq is a newly launched creator management and digital creator services company founded in 2026 in Gurugram, India."
+    },
+    {
+      icon: <Layers size={28} />,
+      title: "Available Services",
+      desc: "Creator onboarding, talent representation, brand collaboration coordination, and practical media-kit & live-setup guidance."
+    },
+    {
+      icon: <ShieldCheck size={28} />,
+      title: "Creator-First Terms",
+      desc: "Creators retain 100% ownership of their content and likeness. Every partnership scope and fee is documented upfront."
+    },
+    {
+      icon: <MessageSquare size={28} />,
+      title: "In Development",
+      desc: "We are actively building expanded creator dashboard analytics and mobile studio workflows for future rollout."
+    }
   ];
 
   return (
     <PageLayout>
       <div className="page-hero hero-about">
-        <div className="page-hero-badge">ABOUT ELVOORIQ</div>
-        <h1 className="page-hero-title">Championing the <span className="title-accent">Future of Creators</span></h1>
+        <div className="page-hero-badge">ABOUT ELVOORIQ · LAUNCHED 2026</div>
+        <h1 className="page-hero-title">Connecting Creators, Communities <span className="title-accent">&amp; Brands</span></h1>
         <p className="page-hero-subtitle">
-          ELVOORIQ is the premier global talent management agency and live streaming infrastructure platform built exclusively for women creators.
+          Elvooriq is a creator-focused company launched in 2026, working towards building meaningful connections between creators, digital communities, and brands.
         </p>
       </div>
 
       <div className="container page-content-section">
         <div className="features-grid">
-          {values.map((item, idx) => (
-            <motion.div 
-              key={idx} 
+          {pillars.map((item, idx) => (
+            <motion.div
+              key={idx}
               className="glass-card"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -40,11 +56,24 @@ const AboutUsPage = () => {
           ))}
         </div>
 
+        <div className="glass-card" style={{ padding: '32px', marginTop: '32px' }}>
+          <h2 className="card-title" style={{ marginBottom: '12px' }}>Operating Details &amp; Contact</h2>
+          <p className="card-desc" style={{ marginBottom: '10px' }}>
+            <strong>Operating Location:</strong> 50-1, Vishwakarma Nagar, Sector 10A, Gurugram, Haryana 122001, India.
+          </p>
+          <p className="card-desc" style={{ marginBottom: '10px' }}>
+            <strong>Email:</strong> <a href="mailto:hr@elvooriq.com" style={{ color: '#D4AF37' }}>hr@elvooriq.com</a> &nbsp;|&nbsp; <strong>Phone / WhatsApp:</strong> +91 7665761616
+          </p>
+          <p className="card-desc">
+            We communicate transparently about our current stage as a 2026-launched business and focus on delivering reliable, hands-on support to every creator and brand we work with.
+          </p>
+        </div>
+
         <div className="cta-banner">
-          <h2 className="cta-title">Join the ELVOORIQ Movement</h2>
-          <p className="cta-desc">Whether you are a creator looking for representation or a brand looking to innovate, let’s build together.</p>
-          <Link to="/register" className="btn-cta">
-            Get Started With Us <ArrowRight size={18} />
+          <h2 className="cta-title">Start a Conversation With ELVOORIQ</h2>
+          <p className="cta-desc">Whether you are a creator exploring representation or a brand planning a collaboration, reach out directly.</p>
+          <Link to="/company/contact" className="btn-cta">
+            Contact Our Team <ArrowRight size={18} />
           </Link>
         </div>
       </div>

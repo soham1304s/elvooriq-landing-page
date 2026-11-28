@@ -29,7 +29,7 @@
   background: var(--color-gold-gradient);
   color: #0A0A0A;
   font-weight: 700;
-  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 4px 16px rgba(230, 107, 78, 0.35);
 }
 
 .creator-stories-grid {
@@ -53,7 +53,7 @@
 .case-study-card:hover {
   transform: translateY(-8px);
   border-color: var(--color-border-glow);
-  box-shadow: 0 24px 50px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 24px 50px rgba(230, 107, 78, 0.12);
 }
 
 .card-image-header {
@@ -230,8 +230,8 @@
   gap: 8px;
   padding: 6px 16px;
   border-radius: 30px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(230, 107, 78, 0.1);
+  border: 1px solid rgba(230, 107, 78, 0.3);
   color: var(--color-primary-hover);
   font-size: 0.75rem;
   font-weight: 700;

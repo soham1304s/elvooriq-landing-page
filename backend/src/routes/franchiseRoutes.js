@@ -153,13 +153,15 @@ async function seedMockTenantsInternal() {
 /**
  * POST /api/franchise/seed-mock
  */
-router.post('/seed-mock', authorize(['ADMIN']), async (req, res) => {
+if (process.env.NODE_ENV !== 'production') {
+  router.post('/seed-mock', authorize(['ADMIN']), async (req, res) => {
   try {
     await seedMockTenantsInternal();
     return res.status(200).json({ success: true, message: 'Regional franchise guilds seeded successfully' });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });
   }
-});
+  });
+}
 
 module.exports = router;

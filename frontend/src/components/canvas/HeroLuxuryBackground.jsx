@@ -106,7 +106,7 @@ export default function HeroLuxuryBackground() {
         auraGrad.addColorStop(0.7, 'rgba(240, 220, 160, 0.08)');
         auraGrad.addColorStop(1, 'rgba(252, 250, 245, 0)');
       } else {
-        auraGrad.addColorStop(0, 'rgba(212, 175, 55, 0.28)');
+        auraGrad.addColorStop(0, 'rgba(230, 107, 78, 0.28)');
         auraGrad.addColorStop(0.35, 'rgba(180, 140, 40, 0.15)');
         auraGrad.addColorStop(0.7, 'rgba(120, 90, 25, 0.06)');
         auraGrad.addColorStop(1, 'rgba(10, 10, 10, 0)');
@@ -130,7 +130,7 @@ export default function HeroLuxuryBackground() {
         leftAuraGrad.addColorStop(0, 'rgba(240, 220, 160, 0.12)');
         leftAuraGrad.addColorStop(1, 'rgba(252, 250, 245, 0)');
       } else {
-        leftAuraGrad.addColorStop(0, 'rgba(212, 175, 55, 0.08)');
+        leftAuraGrad.addColorStop(0, 'rgba(230, 107, 78, 0.08)');
         leftAuraGrad.addColorStop(1, 'rgba(10, 10, 10, 0)');
       }
       ctx.fillStyle = leftAuraGrad;
@@ -166,7 +166,7 @@ export default function HeroLuxuryBackground() {
           ctx.strokeStyle = `rgba(201, 149, 36, ${Math.max(0.015, currentAlpha * 0.95)})`;
           ctx.lineWidth = ring.radius < 300 ? 1.5 : 1.2;
         } else {
-          ctx.strokeStyle = `rgba(245, 197, 66, ${Math.max(0.02, currentAlpha * 1.1)})`;
+          ctx.strokeStyle = `rgba(216, 205, 232, ${Math.max(0.02, currentAlpha * 1.1)})`;
           ctx.lineWidth = ring.radius < 300 ? 1.4 : 1.0;
         }
 
@@ -178,7 +178,7 @@ export default function HeroLuxuryBackground() {
       wavePhase += 0.008;
       const waveColors = isLightMode
         ? ['rgba(201, 149, 36, 0.14)', 'rgba(225, 180, 60, 0.09)', 'rgba(190, 140, 30, 0.06)']
-        : ['rgba(212, 175, 55, 0.18)', 'rgba(245, 197, 66, 0.12)', 'rgba(180, 140, 35, 0.07)'];
+        : ['rgba(230, 107, 78, 0.18)', 'rgba(216, 205, 232, 0.12)', 'rgba(180, 140, 35, 0.07)'];
 
       waveColors.forEach((col, idx) => {
         ctx.beginPath();

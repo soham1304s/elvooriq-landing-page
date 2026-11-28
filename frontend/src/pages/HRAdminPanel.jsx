@@ -1404,7 +1404,7 @@ const HRAdminPanel = () => {
 
               <div className="offer-ingestion-grid">
                 {/* Form: Assign and Dispatch */}
-                <div className="ingestion-form-card" style={{ background: 'rgba(13, 17, 19, 0.85)', border: '1px solid rgba(212, 175, 55, 0.15)' }}>
+                <div className="ingestion-form-card" style={{ background: 'rgba(13, 17, 19, 0.85)', border: '1px solid rgba(230, 107, 78, 0.15)' }}>
                   <div className="card-header-iconic">
                     <Briefcase size={22} className="teal-icon" />
                     <h3>Dispatch Operational Task</h3>
@@ -1498,7 +1498,7 @@ const HRAdminPanel = () => {
                 </div>
 
                 {/* Assigned Milestones Monitor */}
-                <div className="ingestion-preview-card" style={{ background: 'rgba(13, 17, 19, 0.85)', border: '1px solid rgba(212, 175, 55, 0.15)' }}>
+                <div className="ingestion-preview-card" style={{ background: 'rgba(13, 17, 19, 0.85)', border: '1px solid rgba(230, 107, 78, 0.15)' }}>
                   <div className="card-header-iconic">
                     <Clock size={22} className="teal-icon" />
                     <h3>Active Assigned Milestones ({tasks.length})</h3>
@@ -1519,7 +1519,7 @@ const HRAdminPanel = () => {
                               fontWeight: 'bold',
                               padding: '2px 8px',
                               borderRadius: '4px',
-                              background: t.status === 'DONE' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(212, 175, 55, 0.15)',
+                              background: t.status === 'DONE' ? 'rgba(74, 222, 128, 0.15)' : 'rgba(230, 107, 78, 0.15)',
                               color: t.status === 'DONE' ? '#4ADE80' : '#D4AF37'
                             }}>
                               {t.status}
@@ -1579,7 +1579,7 @@ const HRAdminPanel = () => {
                   onClick={() => setOnboardingSubTab('generator')}
                   className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                     onboardingSubTab === 'generator'
-                      ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5C542] text-black shadow-[0_0_15px_rgba(212,175,55,0.3)]'
+                      ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5C542] text-black shadow-[0_0_15px_rgba(230, 107, 78,0.3)]'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -1592,7 +1592,7 @@ const HRAdminPanel = () => {
                   onClick={() => setOnboardingSubTab('compliance')}
                   className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                     onboardingSubTab === 'compliance'
-                      ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5C542] text-black shadow-[0_0_15px_rgba(212,175,55,0.3)]'
+                      ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5C542] text-black shadow-[0_0_15px_rgba(230, 107, 78,0.3)]'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -1914,7 +1914,7 @@ const HRAdminPanel = () => {
               </div>
 
               {payrollActionMsg && (
-                <div style={{ background: 'rgba(212, 175, 55, 0.15)', border: '1px solid rgba(212, 175, 55, 0.35)', color: '#F5C542', padding: '10px 16px', borderRadius: '8px', fontSize: '0.85rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ background: 'rgba(230, 107, 78, 0.15)', border: '1px solid rgba(230, 107, 78, 0.35)', color: '#F5C542', padding: '10px 16px', borderRadius: '8px', fontSize: '0.85rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <CheckCircle size={16} />
                   <span>{payrollActionMsg}</span>
                 </div>
@@ -1927,7 +1927,7 @@ const HRAdminPanel = () => {
                     key={filterState}
                     onClick={() => setPayrollFilter(filterState)}
                     style={{
-                      background: payrollFilter === filterState ? 'rgba(212, 175, 55, 0.18)' : 'rgba(255, 255, 255, 0.05)',
+                      background: payrollFilter === filterState ? 'rgba(230, 107, 78, 0.18)' : 'rgba(255, 255, 255, 0.05)',
                       border: payrollFilter === filterState ? '1px solid #D4AF37' : '1px solid #2A2520',
                       color: payrollFilter === filterState ? '#F5C542' : '#A8A29A',
                       padding: '6px 14px',
@@ -2277,7 +2277,7 @@ const HRAdminPanel = () => {
               </div>
 
               {queueActionMsg && (
-                <div style={{ background: 'rgba(212, 175, 55, 0.15)', border: '1px solid rgba(212, 175, 55, 0.35)', color: '#F5C542', padding: '10px 16px', borderRadius: '8px', fontSize: '0.85rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ background: 'rgba(230, 107, 78, 0.15)', border: '1px solid rgba(230, 107, 78, 0.35)', color: '#F5C542', padding: '10px 16px', borderRadius: '8px', fontSize: '0.85rem', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <CheckCircle size={16} />
                   <span>{queueActionMsg}</span>
                 </div>
@@ -2607,7 +2607,7 @@ const HRAdminPanel = () => {
               </div>
 
               {splitSyncNotice && (
-                <div style={{ background: 'rgba(212, 175, 55, 0.15)', border: '1px solid rgba(212, 175, 55, 0.35)', color: '#F5C542', padding: '10px 16px', borderRadius: '8px', fontSize: '0.85rem' }}>
+                <div style={{ background: 'rgba(230, 107, 78, 0.15)', border: '1px solid rgba(230, 107, 78, 0.35)', color: '#F5C542', padding: '10px 16px', borderRadius: '8px', fontSize: '0.85rem' }}>
                   ✓ {splitSyncNotice}
                 </div>
               )}
@@ -2713,7 +2713,7 @@ const HRAdminPanel = () => {
 
                 {/* Ingest Execution Result Banner */}
                 {splitIngestResult && (
-                  <div style={{ background: 'rgba(212, 175, 55, 0.1)', border: '1px solid #2A2520', boxShadow: '0 0 15px rgba(212, 175, 55, 0.1)', borderRadius: '10px', padding: '16px' }}>
+                  <div style={{ background: 'rgba(230, 107, 78, 0.1)', border: '1px solid #2A2520', boxShadow: '0 0 15px rgba(230, 107, 78, 0.1)', borderRadius: '10px', padding: '16px' }}>
                     <div style={{ fontWeight: 800, color: '#4ADE80', marginBottom: '6px' }}>
                       ✓ {splitIngestResult.message}
                     </div>

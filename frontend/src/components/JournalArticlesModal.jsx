@@ -165,13 +165,27 @@ const JournalArticlesModal = ({ initialArticleId = null, onClose }) => {
                   </div>
                 </div>
 
-                {/* Hero Image */}
-                <div className="reader-hero-image-wrapper">
-                  <img
-                    src={selectedArticle.image}
-                    alt={selectedArticle.title}
-                    className="reader-hero-image"
-                  />
+                {/* Editorial Issue Banner */}
+                <div
+                  className="reader-hero-image-wrapper"
+                  style={{
+                    background: 'linear-gradient(145deg, #33283F 0%, #19171F 100%)',
+                    padding: '28px',
+                    borderRadius: '14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    border: '1px solid rgba(216, 205, 232, 0.16)'
+                  }}
+                >
+                  <div>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', color: 'var(--color-lavender)' }}>
+                      THE CREATOR PERSPECTIVE · ISSUE 0{selectedArticle.id}
+                    </span>
+                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: '#F7F4EF', marginTop: '6px' }}>
+                      {selectedArticle.category}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Key Takeaways Box */}
@@ -272,12 +286,16 @@ const JournalArticlesModal = ({ initialArticleId = null, onClose }) => {
                         key={art.id}
                         onClick={() => setSelectedArticle(art)}
                       >
-                        <div className="catalog-card-image-wrapper">
-                          <img
-                            src={art.image}
-                            alt={art.title}
-                            className="catalog-card-image"
-                          />
+                        <div
+                          className="catalog-card-image-wrapper"
+                          style={{
+                            background: 'linear-gradient(145deg, #33283F 0%, #19171F 100%)',
+                            display: 'flex',
+                            alignItems: 'flex-end',
+                            padding: '16px',
+                            minHeight: '110px'
+                          }}
+                        >
                           <span className="catalog-card-category">
                             {art.category}
                           </span>

@@ -49,9 +49,9 @@ export default function GithubRepositoryCard({ repo, index = 0 }) {
                 fontWeight: 700,
                 letterSpacing: '0.05em',
                 textTransform: 'uppercase',
-                background: 'rgba(212, 175, 55, 0.15)',
+                background: 'rgba(230, 107, 78, 0.15)',
                 color: '#F5C542',
-                border: '1px solid rgba(212, 175, 55, 0.3)',
+                border: '1px solid rgba(230, 107, 78, 0.3)',
                 padding: '2px 6px',
                 borderRadius: '4px'
               }}
@@ -85,9 +85,9 @@ export default function GithubRepositoryCard({ repo, index = 0 }) {
                   fontSize: '0.65rem',
                   padding: '2px 8px',
                   borderRadius: '12px',
-                  background: 'rgba(212, 175, 55, 0.08)',
+                  background: 'rgba(230, 107, 78, 0.08)',
                   color: '#D4AF37',
-                  border: '1px solid rgba(212, 175, 55, 0.2)'
+                  border: '1px solid rgba(230, 107, 78, 0.2)'
                 }}
               >
                 #{topic}

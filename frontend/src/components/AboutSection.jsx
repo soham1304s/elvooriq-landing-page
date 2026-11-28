@@ -23,19 +23,21 @@ const AboutSection = () => {
 
           <img
             src={aboutMainImg}
-            alt="Elvooriq team"
+            alt="Elvooriq creator workspace collaboration"
             className="about-img-main"
+            loading="lazy"
           />
 
           <div className="about-badge">
-            <span className="badge-year">2018</span>
-            <span className="badge-text">FOUNDED</span>
+            <span className="badge-year">2026</span>
+            <span className="badge-text">LAUNCHED</span>
           </div>
 
           <img
             src={aboutSecondaryImg}
-            alt="Team meeting"
+            alt="Elvooriq strategy and creator support session"
             className="about-img-secondary"
+            loading="lazy"
           />
         </motion.div>
 
@@ -54,16 +56,16 @@ const AboutSection = () => {
           </motion.div>
 
           <motion.h2 variants={fadeInUp} className="about-title">
-            The Agency Built<br />
-            <span className="title-highlight">for Women Who Lead</span>
+            Built in 2026<br />
+            <span className="title-highlight">for Modern Creators</span>
           </motion.h2>
 
           <motion.p variants={fadeInUp} className="about-paragraph">
-            ELVOORIQ was founded in 2018 with a singular conviction: women creators deserve a partner as ambitious as they are. Not an agency that adapts — one that was built from scratch for them.
+            ELVOORIQ is a creator-focused company launched in 2026, working towards building meaningful connections between creators, digital communities, and brands.
           </motion.p>
 
           <motion.p variants={fadeInUp} className="about-paragraph">
-            Today we manage 1,500+ creators across 50+ countries, with a team of industry veterans from YouTube, LVMH, McKinsey, Twitch, and leading global creative agencies.
+            We provide structured creator onboarding, transparent partnership coordination, and practical workflow support so emerging and independent creators can focus on their craft.
           </motion.p>
 
           {/* Mission & Vision Blocks */}

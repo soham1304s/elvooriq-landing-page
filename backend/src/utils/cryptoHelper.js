@@ -1,7 +1,7 @@
 const crypto = require('crypto');
+const { getSecret } = require('../config/secrets');
 
-// Default secret key if not set in process.env
-const ENCRYPTION_SECRET = process.env.FIELD_ENCRYPTION_KEY || 'elvooriq_enterprise_secret_encryption_key_v6_32bytes!!';
+const ENCRYPTION_SECRET = getSecret('FIELD_ENCRYPTION_KEY');
 const ALGORITHM = 'aes-256-cbc';
 const IV_LENGTH = 16; // 16 bytes for AES
 

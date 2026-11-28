@@ -15,8 +15,8 @@ router.get('/reports/monthly', authorize(['ADMIN']), adminController.getMonthlyR
 
 // Partner Requests
 router.post('/partner-requests', adminController.createPartnerRequest);
-router.get('/partner-requests', adminController.getPartnerRequests);
-router.get('/partner-requests/:id', adminController.getPartnerRequestById);
+router.get('/partner-requests', authorize(['ADMIN']), adminController.getPartnerRequests);
+router.get('/partner-requests/:id', authorize(['ADMIN']), adminController.getPartnerRequestById);
 router.put('/partner-requests/:id/status', authorize(['ADMIN']), adminController.updatePartnerRequestStatus);
 
 module.exports = router;

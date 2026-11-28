@@ -35,8 +35,8 @@
 }
 
 .learning-title .title-highlight {
-  color: var(--color-primary-hover, #F5C542);
-  text-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+  color: var(--color-primary-hover, var(--color-primary-hover));
+  text-shadow: 0 0 25px rgba(230, 107, 78, 0.25);
 }
 
 .learning-subtitle {
@@ -65,9 +65,9 @@
 
 .view-all-btn:hover {
   background-color: var(--color-bg-card-warm, #1A1512);
-  color: var(--color-primary-hover, #F5C542);
-  border-color: var(--color-border-glow, rgba(212, 175, 55, 0.35));
-  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+  color: var(--color-primary-hover, var(--color-primary-hover));
+  border-color: var(--color-border-glow, rgba(230, 107, 78, 0.35));
+  box-shadow: 0 10px 25px rgba(230, 107, 78, 0.2);
   transform: translateY(-2px);
 }
 
@@ -93,16 +93,16 @@
 
 .category-pill:hover {
   color: var(--color-text-main, #F5F5F0);
-  border-color: var(--color-border-glow, rgba(212, 175, 55, 0.3));
+  border-color: var(--color-border-glow, rgba(230, 107, 78, 0.3));
   background: rgba(26, 21, 18, 0.9);
 }
 
 .category-pill.active {
   color: #0A0A0A;
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
-  border-color: var(--color-primary-hover, #F5C542);
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
+  border-color: var(--color-primary-hover, var(--color-primary-hover));
   font-weight: 700;
-  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 4px 16px rgba(230, 107, 78, 0.35);
 }
 
 /* Masterclass Video Grid */
@@ -137,8 +137,8 @@
 
 .masterclass-card:hover {
   transform: translateY(-6px);
-  border-color: var(--color-border-glow, rgba(212, 175, 55, 0.4));
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.12);
+  border-color: var(--color-border-glow, rgba(230, 107, 78, 0.4));
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(230, 107, 78, 0.12);
 }
 
 .video-thumbnail-container {
@@ -182,7 +182,7 @@
   background: rgba(10, 10, 10, 0.85);
   border: 1px solid var(--color-border, #2A2520);
   backdrop-filter: blur(8px);
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -199,7 +199,7 @@
   transform: translate(-50%, -50%);
   width: 56px;
   height: 56px;
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -217,7 +217,7 @@
 
 .masterclass-card:hover .video-play-btn {
   transform: translate(-50%, -50%) scale(1.15);
-  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 30px rgba(230, 107, 78, 0.5);
 }
 
 /* Duration Badge */
@@ -258,7 +258,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   text-transform: uppercase;
 }
 
@@ -281,7 +281,7 @@
 }
 
 .masterclass-card:hover .video-title {
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
 }
 
 .video-desc-snippet {
@@ -311,7 +311,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #1A1512 0%, #2A2520 100%);
   border: 1px solid var(--color-border, #2A2520);
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -399,7 +399,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
   text-transform: uppercase;
 }
 
@@ -418,7 +418,7 @@
 }
 
 .player-modal-close:hover {
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
   color: #0A0A0A;
   border-color: transparent;
   transform: rotate(90deg);
@@ -470,7 +470,7 @@
 }
 
 .strip-coach-name {
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
   font-weight: 600;
 }
 
@@ -495,9 +495,9 @@
 }
 
 .open-youtube-external-btn:hover {
-  background: rgba(212, 175, 55, 0.15);
-  border-color: var(--color-primary-hover, #F5C542);
-  color: var(--color-primary-hover, #F5C542);
+  background: rgba(230, 107, 78, 0.15);
+  border-color: var(--color-primary-hover, var(--color-primary-hover));
+  color: var(--color-primary-hover, var(--color-primary-hover));
 }
 
 .player-description {
@@ -522,7 +522,7 @@
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: var(--color-primary-hover, #F5C542);
+  color: var(--color-primary-hover, var(--color-primary-hover));
   margin: 0 0 0.85rem 0;
 }
 
@@ -556,7 +556,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   display: block;
   margin-bottom: 0.25rem;
 }

@@ -44,7 +44,7 @@ export default function SponsorshipCampaigns() {
   const fetchCampaigns = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/campaigns', { headers });
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/campaigns`, { headers });
       if (res.data.success) {
         setCampaigns(res.data.campaigns);
       }
@@ -57,7 +57,7 @@ export default function SponsorshipCampaigns() {
 
   const fetchCreators = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/users', { headers });
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/admin/users`, { headers });
       if (res.data.success) {
         const creators = res.data.users?.filter(u => u.role === 'CREATOR') || [];
         setCreatorsList(creators);
@@ -74,7 +74,7 @@ export default function SponsorshipCampaigns() {
     setResolvingId(milestoneId);
     try {
       const res = await axios.post(
-        `http://localhost:5000/api/campaigns/milestone/${milestoneId}/resolve`,
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/campaigns/milestone/${milestoneId}/resolve`,
         { action },
         { headers }
       );
@@ -105,7 +105,7 @@ export default function SponsorshipCampaigns() {
     e.preventDefault();
     try {
       const res = await axios.post(
-        'http://localhost:5000/api/campaigns/create',
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/campaigns/create`,
         {
           brandName,
           campaignTitle,

@@ -27,25 +27,6 @@ async function getCampaigns(req, res) {
       orderBy: { createdAt: 'desc' }
     });
 
-    if (campaigns.length === 0) {
-      await seedMockCampaignsInternal();
-      campaigns = await prisma.sponsorshipCampaign.findMany({
-        include: {
-          creator: {
-            select: { id: true, fullName: true, email: true, role: true }
-          },
-          manager: {
-            select: { id: true, fullName: true, email: true }
-          },
-          tenant: true,
-          milestones: {
-            orderBy: { escrowAmount: 'desc' }
-          }
-        },
-        orderBy: { createdAt: 'desc' }
-      });
-    }
-
     return res.status(200).json({
       success: true,
       campaigns

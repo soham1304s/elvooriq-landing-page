@@ -14,6 +14,8 @@ router.get('/', authorize(['ADMIN', 'EMPLOYEE']), getCampaigns);
 router.post('/create', authorize(['ADMIN', 'EMPLOYEE']), createCampaign);
 router.post('/milestone/:id/submit', authorize(['ADMIN', 'EMPLOYEE', 'CREATOR']), submitMilestoneProof);
 router.post('/milestone/:id/resolve', authorize(['ADMIN', 'EMPLOYEE']), resolveMilestone);
-router.post('/seed-mock', authorize(['ADMIN', 'EMPLOYEE']), seedMockCampaigns);
+if (process.env.NODE_ENV !== 'production') {
+  router.post('/seed-mock', authorize(['ADMIN', 'EMPLOYEE']), seedMockCampaigns);
+}
 
 module.exports = router;

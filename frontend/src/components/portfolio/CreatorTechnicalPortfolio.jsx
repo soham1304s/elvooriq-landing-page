@@ -151,7 +151,7 @@ export default function CreatorTechnicalPortfolio({ userId }) {
               borderRadius: '0.5rem',
               fontSize: '0.75rem',
               cursor: syncing ? 'not-allowed' : 'pointer',
-              boxShadow: '0 0 15px rgba(212, 175, 55, 0.25)'
+              boxShadow: '0 0 15px rgba(230, 107, 78, 0.25)'
             }}
           >
             <RefreshCw size={12} className={syncing ? 'animate-spin' : ''} />

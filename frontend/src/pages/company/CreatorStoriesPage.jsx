@@ -9,64 +9,28 @@ import '../PageStyles.css';
 import './CreatorStoriesPage.css';
 
 const CreatorStoriesPage = () => {
-  const [stories, setStories] = useState(fallbackStories);
+  const [stories] = useState(fallbackStories);
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [activeStory, setActiveStory] = useState(null);
 
-  useEffect(() => {
-    const fetchStories = async () => {
-      try {
-        const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5000';
-        const res = await fetch(`${API_URL}/api/case-studies`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.caseStudies && data.caseStudies.length > 0) {
-            const merged = data.caseStudies.map((cs, idx) => {
-              const fallback = fallbackStories.find(f => 
-                (cs.name && f.name.toLowerCase().includes(cs.name.toLowerCase().split(' ')[0])) ||
-                (cs.id && f.id === cs.id)
-              ) || fallbackStories[idx] || fallbackStories[0];
-              return {
-                ...fallback,
-                ...cs,
-                id: cs.id || fallback.id,
-                category: cs.nicheCategory || cs.category || fallback.category,
-                image: fallback.image,
-                objectPosition: fallback.objectPosition || '50% 15%'
-              };
-            });
-            setStories(merged);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load live case studies, displaying certified records:', err);
-      }
-    };
-    fetchStories();
-  }, []);
-
-  const categories = ['ALL', 'LIFESTYLE', 'FASHION & BEAUTY', 'GAMING'];
+  const categories = ['ALL', 'CREATOR MANAGEMENT', 'BRAND PARTNERSHIPS', 'CREATOR SUPPORT'];
 
   const filteredStories = selectedCategory === 'ALL'
     ? stories
-    : stories.filter(s => {
-        const cat = (s.category || '').toUpperCase();
-        if (selectedCategory === 'FASHION & BEAUTY') return cat.includes('FASHION') || cat.includes('BEAUTY');
-        return cat.includes(selectedCategory);
-      });
+    : stories.filter(s => (s.category || '').toUpperCase().includes(selectedCategory));
 
   return (
     <PageLayout>
       <div className="page-hero hero-creator-stories">
         <div className="page-hero-badge">
           <Sparkles size={14} style={{ color: '#D4AF37' }} />
-          <span>CREATOR CASE STUDIES</span>
+          <span>HOW ELVOORIQ WORKS</span>
         </div>
         <h1 className="page-hero-title">
-          Real Creator <span className="title-accent">Transformations</span>
+          Our Creator <span className="title-accent">Workflow</span>
         </h1>
         <p className="page-hero-subtitle">
-          Explore how premier digital talent scales audience reach, revenue streams, and enterprise brand partnerships with ELVOORIQ talent representation.
+          Explore how ELVOORIQ structures creator onboarding, brand collaboration briefs, and live support workflows.
         </p>
 
         {/* Filter Pills */}
@@ -77,7 +41,7 @@ const CreatorStoriesPage = () => {
               className={`cat-pill ${selectedCategory === cat ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat)}
             >
-              {cat === 'ALL' ? 'All Stories' : cat}
+              {cat === 'ALL' ? 'All Phases' : cat}
             </button>
           ))}
         </div>

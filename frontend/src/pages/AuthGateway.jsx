@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  Users, 
-  Video, 
-  ArrowRight, 
-  Lock, 
-  Mail, 
-  Sparkles, 
-  CheckCircle2, 
+import {
+  ShieldCheck,
+  Users,
+  Video,
+  ArrowRight,
+  Lock,
+  Mail,
+  Sparkles,
+  CheckCircle2,
   AlertCircle,
   Briefcase,
   Layers,
@@ -27,11 +27,11 @@ const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'ht
 const AuthGateway = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('login'); // 'login' | 'register'
-  
+
   // Login Form State
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  
+
   // Registration Form State
   const [regFullName, setRegFullName] = useState('');
   const [regEmail, setRegEmail] = useState('');
@@ -60,7 +60,7 @@ const AuthGateway = () => {
     } else if (user.role === 'EMPLOYEE') {
       navigate('/workspace-portal');
     } else {
-      navigate('/');
+      navigate('/dashboard');
     }
   };
 
@@ -177,35 +177,35 @@ const AuthGateway = () => {
 
       <div className="auth-gateway-content">
         {/* Brand Header */}
-        <motion.div 
+        <motion.div
           className="gateway-brand"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
           <Link to="/" className="brand-logo-link">
-            <img 
-              src={logoImg} 
-              alt="ELVOORIQ Logo" 
-              style={{ height: '96px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 0 20px rgba(229, 193, 88, 0.45)) drop-shadow(0 0 10px rgba(0, 245, 155, 0.25))' }} 
+            <img
+              src={logoImg}
+              alt="ELVOORIQ Logo"
+              style={{ height: '96px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 0 20px rgba(216, 205, 232, 0.45)) drop-shadow(0 0 10px rgba(0, 245, 155, 0.25))' }}
             />
           </Link>
           <div className="enterprise-badge">
             <span className="pulse-dot" />
-            <span>ENTERPRISE COLLABORATIVE ERP • V2.0 HARDENED</span>
+            <span>ELVOORIQ · 2026 CREATOR PORTAL</span>
           </div>
         </motion.div>
 
         {/* Tab Switcher: Sign In / Register Account */}
         <div className="gateway-tabs">
-          <button 
+          <button
             className={`tab-btn ${activeTab === 'login' ? 'active' : ''}`}
             onClick={() => { setActiveTab('login'); setErrorMessage(''); }}
           >
             <Lock size={16} />
-            <span>Enterprise Sign In</span>
+            <span>Sign In</span>
           </button>
-          <button 
+          <button
             className={`tab-btn ${activeTab === 'register' ? 'active' : ''}`}
             onClick={() => { setActiveTab('register'); setErrorMessage(''); }}
           >
@@ -216,7 +216,7 @@ const AuthGateway = () => {
 
         {/* Pending Approval Warning Banner (Section 1.2) */}
         {pendingApprovalNotice && (
-          <motion.div 
+          <motion.div
             className="pending-approval-banner"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -237,7 +237,7 @@ const AuthGateway = () => {
 
         {/* General Error Notice */}
         {errorMessage && (
-          <motion.div 
+          <motion.div
             className="error-alert"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -249,7 +249,7 @@ const AuthGateway = () => {
 
         {/* Success Notice */}
         {successMessage && (
-          <motion.div 
+          <motion.div
             className="success-alert"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -265,7 +265,7 @@ const AuthGateway = () => {
           <div className="auth-form-card">
             <AnimatePresence mode="wait">
               {activeTab === 'login' ? (
-                <motion.div 
+                <motion.div
                   key="login-view"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -273,18 +273,18 @@ const AuthGateway = () => {
                   transition={{ duration: 0.2 }}
                 >
                   <div className="form-card-header">
-                    <h2>Verified Workspace Access</h2>
-                    <p>Enter your cryptographic credentials to proceed into your assigned workspace.</p>
+                    <h2>Sign In to Your Account</h2>
+                    <p>Enter your email and password to access your workspace.</p>
                   </div>
 
                   <form onSubmit={handleDirectLogin} className="login-form">
                     <div className="form-group">
-                      <label>Work Email Address</label>
+                      <label>Email Address</label>
                       <div className="input-wrapper">
                         <Mail size={18} className="input-icon" />
-                        <input 
-                          type="email" 
-                          placeholder="you@example.com" 
+                        <input
+                          type="email"
+                          placeholder="you@example.com"
                           value={loginEmail}
                           onChange={(e) => setLoginEmail(e.target.value)}
                           required
@@ -296,9 +296,9 @@ const AuthGateway = () => {
                       <label>Password</label>
                       <div className="input-wrapper">
                         <Lock size={18} className="input-icon" />
-                        <input 
-                          type="password" 
-                          placeholder="••••••••••••" 
+                        <input
+                          type="password"
+                          placeholder="••••••••••••"
                           value={loginPassword}
                           onChange={(e) => setLoginPassword(e.target.value)}
                           required
@@ -306,22 +306,17 @@ const AuthGateway = () => {
                       </div>
                     </div>
 
-                    <button 
-                      type="submit" 
+                    <button
+                      type="submit"
                       className="submit-login-btn"
                       disabled={loading}
                     >
-                      {loading ? 'Authenticating & Verifying...' : 'Sign In with Cryptographic Clearance'}
+                      {loading ? 'Signing In...' : 'Sign In'}
                     </button>
                   </form>
-
-                  <div className="security-notice-box">
-                    <ShieldCheck size={16} className="notice-icon" />
-                    <span>Enforced Zero-Bypass Protocol: All accounts require authenticated tokens and verified role enablement.</span>
-                  </div>
                 </motion.div>
               ) : (
-                <motion.div 
+                <motion.div
                   key="register-view"
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -329,16 +324,16 @@ const AuthGateway = () => {
                   transition={{ duration: 0.2 }}
                 >
                   <div className="form-card-header">
-                    <h2>New Account Registration</h2>
-                    <p>Register as Staff, Administrator, or Creator. Non-creator roles require Root Admin clearance.</p>
+                    <h2>Create Your Account</h2>
+                    <p>Sign up to access your ELVOORIQ Creator Studio.</p>
                   </div>
 
                   <form onSubmit={handleRegister} className="login-form">
                     <div className="form-group">
-                      <label>Full Legal Name</label>
-                      <input 
-                        type="text" 
-                        placeholder="e.g. Alexander Mercer"
+                      <label>Full Name</label>
+                      <input
+                        type="text"
+                        placeholder="Your full name"
                         value={regFullName}
                         onChange={(e) => setRegFullName(e.target.value)}
                         className="std-input"
@@ -347,10 +342,10 @@ const AuthGateway = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Corporate or Contact Email</label>
-                      <input 
-                        type="email" 
-                        placeholder="e.g. alex.mercer@elvooriq.com" 
+                      <label>Email Address</label>
+                      <input
+                        type="email"
+                        placeholder="you@example.com"
                         value={regEmail}
                         onChange={(e) => setRegEmail(e.target.value)}
                         className="std-input"
@@ -359,36 +354,39 @@ const AuthGateway = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Secure Password</label>
-                      <input 
-                        type="password" 
-                        placeholder="Min 8 characters" 
+                      <label>Password</label>
+                      <input
+                        type="password"
+                        placeholder="At least 8 characters"
                         value={regPassword}
                         onChange={(e) => setRegPassword(e.target.value)}
                         className="std-input"
+                        minLength={8}
                         required
                       />
                     </div>
 
                     <div className="form-row-2col">
                       <div className="form-group">
-                        <label>Assigned Role</label>
-                        <select 
-                          value={regRole} 
-                          onChange={(e) => setRegRole(e.target.value)}
+                        <label>Primary Platform</label>
+                        <select
+                          value={regPlatform}
+                          onChange={(e) => setRegPlatform(e.target.value)}
                           className="std-select"
                         >
-                          <option value="EMPLOYEE">Talent Agent (EMPLOYEE)</option>
-                          <option value="ADMIN">HR Operations (ADMIN)</option>
-                          <option value="CREATOR">Content Creator (CREATOR)</option>
+                          <option value="youtube">YouTube</option>
+                          <option value="instagram">Instagram</option>
+                          <option value="twitch">Twitch</option>
+                          <option value="tiktok">TikTok</option>
+                          <option value="other">Other</option>
                         </select>
                       </div>
 
                       <div className="form-group">
-                        <label>Phone / WhatsApp</label>
-                        <input 
-                          type="text" 
-                          placeholder="+14155550199" 
+                        <label>Phone (Optional)</label>
+                        <input
+                          type="tel"
+                          placeholder="Enter phone with country code"
                           value={regWhatsapp}
                           onChange={(e) => setRegWhatsapp(e.target.value)}
                           className="std-input"
@@ -396,12 +394,12 @@ const AuthGateway = () => {
                       </div>
                     </div>
 
-                    <button 
-                      type="submit" 
+                    <button
+                      type="submit"
                       className="submit-login-btn"
                       disabled={loading}
                     >
-                      {loading ? 'Registering Account...' : 'Submit Profile for Verification'}
+                      {loading ? 'Creating Account...' : 'Create Account'}
                     </button>
                   </form>
                 </motion.div>
@@ -409,51 +407,32 @@ const AuthGateway = () => {
             </AnimatePresence>
           </div>
 
-          {/* Right Side: Enterprise Architecture & Clearance Reference */}
+          {/* Right Side: Simple Creator Welcome Card */}
           <div className="auth-side-panel">
             <div className="panel-card-box">
               <div className="panel-box-header">
                 <KeyRound size={20} className="panel-icon" />
-                <h3>Enterprise RBAC Infrastructure</h3>
+                <h3>Welcome to ELVOORIQ</h3>
               </div>
               <p className="panel-box-desc">
-                Elvooriq v2.0 implements strict role-based access control with dual-tier account verification.
+                Sign in to access your Creator Studio, manage your media kit, and track your onboarding status.
               </p>
 
               <div className="portal-specs-list">
                 <div className="portal-spec-item">
-                  <div className="spec-badge admin">HR ADMIN</div>
-                  <div>
-                    <strong>Executive HR Portal</strong>
-                    <p>Personnel roster, salary & PDF offer letters, task orchestration, monthly EPS reports.</p>
-                  </div>
-                </div>
-
-                <div className="portal-spec-item">
-                  <div className="spec-badge agent">AGENT</div>
-                  <div>
-                    <strong>Collaborative Workspace</strong>
-                    <p>Multi-column Kanban boards, 0–100% routine progress check-in sliders, lead hub.</p>
-                  </div>
-                </div>
-
-                <div className="portal-spec-item">
                   <div className="spec-badge creator">CREATOR</div>
                   <div>
-                    <strong>Creator Live Hub</strong>
-                    <p>Stream analytics, partner applications, live broadcast telemetry.</p>
+                    <strong>Creator Studio</strong>
+                    <p>Publish updates, set up membership tiers, and manage your profile.</p>
                   </div>
                 </div>
-              </div>
 
-              {/* Zero-Bypass Production Cryptographic Security Notice */}
-              <div className="root-admin-notice" style={{ borderColor: 'rgba(212, 175, 55, 0.3)' }}>
-                <div className="notice-head" style={{ cursor: 'default' }}>
-                  <ShieldCheck size={16} color="#D4AF37" />
-                  <span style={{ color: '#F5C542', fontWeight: 600 }}>Zero-Mock Production Security Gate</span>
-                </div>
-                <div style={{ padding: '10px 14px', fontSize: '11px', color: '#94a3b8', lineHeight: '1.4' }}>
-                  Sandbox demo bypasses and mock state arrays have been permanently decommissioned. All sessions authenticate against verified database records.
+                <div className="portal-spec-item">
+                  <div className="spec-badge agent">SUPPORT</div>
+                  <div>
+                    <strong>Need Help?</strong>
+                    <p>Reach our team anytime at hr@elvooriq.com.</p>
+                  </div>
                 </div>
               </div>
             </div>

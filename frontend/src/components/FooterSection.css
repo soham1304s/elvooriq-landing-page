@@ -42,7 +42,7 @@
 
 .footer-logo .logo-highlight {
   color: var(--color-primary-hover);
-  text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  text-shadow: 0 0 20px rgba(230, 107, 78, 0.3);
 }
 
 .footer-description {
@@ -73,8 +73,8 @@
 .social-link:hover {
   border-color: var(--color-primary-hover);
   color: var(--color-primary-hover);
-  background-color: rgba(212, 175, 55, 0.1);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  background-color: rgba(230, 107, 78, 0.1);
+  box-shadow: 0 0 15px rgba(230, 107, 78, 0.2);
   transform: translateY(-2px);
 }
 

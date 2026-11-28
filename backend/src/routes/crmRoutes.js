@@ -12,6 +12,8 @@ const {
 router.post('/outreach/send', authorize(['ADMIN', 'EMPLOYEE']), sendLeadOutboundOutreach);
 router.get('/leads', authorize(['ADMIN', 'EMPLOYEE']), getCRMLeads);
 router.get('/leads/:id', authorize(['ADMIN', 'EMPLOYEE']), getLeadWithInteractions);
-router.post('/inbound/simulate', authorize(['ADMIN', 'EMPLOYEE']), recordInboundMessage);
+if (process.env.NODE_ENV !== 'production') {
+  router.post('/inbound/simulate', authorize(['ADMIN', 'EMPLOYEE']), recordInboundMessage);
+}
 
 module.exports = router;

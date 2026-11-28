@@ -715,7 +715,7 @@ flowchart TD
     - Button: `Send Message` (with `Send` icon)
   - **Direct Touchpoints:**
     - **WHATSAPP:** `+91 7665761616` (Subtext: *Typically replies instantly*)
-    - **EMAIL:** `hello@elvooriq.com` (Subtext: *Within one business day*)
+    - **EMAIL:** `hr@elvooriq.com` (Subtext: *Within one business day*)
     - **INSTAGRAM:** `@elvooriq` (Subtext: *DM us anytime*)
   - **Headquarters Map Tooltip:**
     - **Title:** `GURUGRAM HEADQUARTERS`

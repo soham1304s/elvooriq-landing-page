@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { getSecret } = require('../config/secrets');
 
 /**
  * Twitch/Platform-style Signature Verification Middleware to guarantee webhook authenticity.
@@ -8,7 +9,7 @@ const verifyWebhookSignature = (req, res, next) => {
   const signature = req.headers['x-hub-signature-256'];
   const timestamp = req.headers['x-hub-signature-timestamp'];
 
-  const secret = process.env.WEBHOOK_SECRET_KEY || 'elvooriq_webhook_secret_key_v5';
+  const secret = getSecret('WEBHOOK_SECRET_KEY');
 
   if (!signature || !timestamp) {
     return res.status(401).json({ success: false, message: "Missing cryptographic authentication signatures." });

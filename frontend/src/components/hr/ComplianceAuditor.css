@@ -35,7 +35,7 @@
 }
 
 .ca-title-icon {
-  color: #D4AF37;
+  color: var(--color-primary);
 }
 
 .ca-desc {
@@ -57,7 +57,7 @@
 }
 
 .ca-search-input:focus {
-  border-color: #D4AF37;
+  border-color: var(--color-primary);
 }
 
 .ca-candidates-list {
@@ -79,8 +79,8 @@
 }
 
 .ca-candidate-card.expanded {
-  border-color: rgba(212, 175, 55, 0.4);
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+  border-color: rgba(230, 107, 78, 0.4);
+  box-shadow: 0 0 25px rgba(230, 107, 78, 0.08);
 }
 
 .ca-card-summary {

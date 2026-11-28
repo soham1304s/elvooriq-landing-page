@@ -42,8 +42,8 @@ const AnalyticsPage = () => {
         </div>
 
         <div className="cta-banner">
-          <h2 className="cta-title">Unlock Your Creator Insights Today</h2>
-          <p className="cta-desc">Access deep analytics tailored for women creators aiming to monetize their digital presence.</p>
+          <h2 className="cta-title">Explore Creator Analytics</h2>
+          <p className="cta-desc">Review channel engagement, audience insights, and campaign deliverables inside the ELVOORIQ portal.</p>
           <Link to="/login" className="btn-cta">
             View Your Dashboard <ArrowRight size={18} />
           </Link>

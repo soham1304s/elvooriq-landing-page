@@ -17,10 +17,10 @@ const LiveStreamingPage = () => {
   return (
     <PageLayout>
       <div className="page-hero hero-live-streaming">
-        <div className="page-hero-badge">PLATFORM FEATURE</div>
-        <h1 className="page-hero-title">Next-Gen <span className="title-accent">Live Streaming</span> Engine</h1>
+        <div className="page-hero-badge">PLATFORM CAPABILITY</div>
+        <h1 className="page-hero-title">Live Streaming <span className="title-accent">Workflow</span> Support</h1>
         <p className="page-hero-subtitle">
-          Broadcast with studio-grade reliability, ultra-low latency, and interactive community tools engineered specifically for modern creators.
+          Practical setup checklists, encoder guidance, and community moderation workflows for live creators.
         </p>
       </div>
 

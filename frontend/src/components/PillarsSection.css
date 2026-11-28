@@ -68,8 +68,8 @@
 
 .pillar-card:hover {
   transform: translateY(-10px);
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.2);
+  border-color: rgba(230, 107, 78, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 25px rgba(230, 107, 78, 0.2);
 }
 
 .pillar-bg-img {
@@ -116,7 +116,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .pillar-icon-wrapper {
@@ -124,13 +124,13 @@
   margin-bottom: 1.5rem;
   width: 48px;
   height: 48px;
-  background: var(--color-gold-gradient, linear-gradient(135deg, #D4AF37 0%, #F5C542 100%));
+  background: var(--color-gold-gradient, linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #0A0A0A;
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 4px 14px rgba(230, 107, 78, 0.4);
 }
 
 .pillar-card-title {

@@ -36,14 +36,14 @@
 .section-line {
   width: 40px;
   height: 2px;
-  background-color: var(--color-primary, #D4AF37);
+  background-color: var(--color-primary, var(--color-primary));
 }
 
 .section-subtitle {
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .brand-collabs-title {
@@ -55,7 +55,7 @@
 }
 
 .brand-collabs-title .title-highlight {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .brand-collabs-desc {
@@ -113,7 +113,7 @@
 }
 
 .brand-name:hover {
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
   opacity: 1;
 }
 
@@ -147,8 +147,8 @@
 
 .campaign-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.15);
+  border-color: rgba(230, 107, 78, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(230, 107, 78, 0.15);
 }
 
 [data-theme='light'] .campaign-card {
@@ -190,7 +190,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--color-primary, #D4AF37);
+  color: var(--color-primary, var(--color-primary));
 }
 
 .campaign-desc {

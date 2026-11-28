@@ -312,7 +312,7 @@ export default function LeadOutreachChat({ initialLeadId, onClose }) {
             {/* Bottom Input Dock */}
             <div className="omni-input-dock">
               {actionNotice && (
-                <div style={{ fontSize: '0.72rem', color: '#F5C542', background: 'rgba(212, 175, 55,0.1)', padding: '4px 8px', borderRadius: '4px' }}>
+                <div style={{ fontSize: '0.72rem', color: '#F5C542', background: 'rgba(230, 107, 78,0.1)', padding: '4px 8px', borderRadius: '4px' }}>
                   ✓ {actionNotice}
                 </div>
               )}

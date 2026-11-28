@@ -1,141 +1,164 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Official ELVOORIQ 2026 Design Tokens */
+  --color-ink: #19171F;
+  --color-ivory: #F7F4EF;
+  --color-persimmon: #E66B4E;
+  --color-persimmon-hover: #D4583B;
+  --color-plum: #33283F;
+  --color-lavender: #D8CDE8;
+  --color-sage: #A7B8A1;
+  --color-white: #FFFFFF;
+
+  /* 8px Spacing Scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+
+  /* Typography System */
+  --font-serif: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Manrope', 'Inter', sans-serif;
+  --font-script: 'Manrope', sans-serif;
+}
 
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Primary Accent: Luxury Gold Gradient (#D4AF37 -> #F5C542) */
-  --color-primary: #D4AF37;
-  /* Classic Warm Gold */
-  --color-primary-hover: #F5C542;
-  /* Luminous Radiant Gold */
-  --color-gold-start: #D4AF37;
-  --color-gold-end: #F5C542;
-  --color-gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F5C542 100%);
-  --color-gold-gradient-hover: linear-gradient(135deg, #F5C542 0%, #D4AF37 100%);
-  --color-gold-accent: #D4AF37;
-  --color-gold-glow: rgba(212, 175, 55, 0.25);
-  --color-gold-soft: rgba(212, 175, 55, 0.15);
-  --color-gold-tint: rgba(212, 175, 55, 0.08);
+  /* Primary Accent: Persimmon & Soft Lavender on Ink Black / Deep Plum */
+  --color-primary: #E66B4E;
+  --color-primary-hover: #F08268;
+  --color-gold-start: #E66B4E;
+  --color-gold-end: #D8CDE8;
+  --color-gold-gradient: linear-gradient(135deg, #E66B4E 0%, #DC5B3D 100%);
+  --color-gold-gradient-hover: linear-gradient(135deg, #F08268 0%, #E66B4E 100%);
+  --color-gold-accent: #E66B4E;
+  --color-gold-glow: rgba(230, 107, 78, 0.22);
+  --color-gold-soft: rgba(216, 205, 232, 0.14);
+  --color-gold-tint: rgba(216, 205, 232, 0.07);
 
-  /* Foundations: Near-Black & Warm Dark Charcoal */
-  --color-bg-base: #0A0A0A;
-  /* Canvas Background (near-black, easy on eyes) */
-  --color-bg-space: #0A0A0A;
-  /* Primary Background Foundation */
-  --color-bg-darker: #0A0A0A;
-  /* Section Base */
-  --color-bg-portal: #0A0A0A;
-  --color-bg-card: #141414;
-  /* Secondary Background / Cards */
-  --color-bg-card-warm: #1A1512;
-  /* Warm Charcoal Accent Surface */
-  --color-bg-dark: #141414;
+  /* Foundations: Ink Black & Deep Plum */
+  --color-bg-base: #19171F;
+  --color-bg-space: #19171F;
+  --color-bg-darker: #121017;
+  --color-bg-portal: #19171F;
+  --color-bg-card: #221E2B;
+  --color-bg-card-warm: #33283F;
+  --color-bg-dark: #221E2B;
 
-  /* Premium Typography System */
-  --color-text-main: #F5F5F0;
-  /* Primary Text (warm off-white) */
-  --color-text-primary: #F5F5F0;
-  --color-text-muted: #A8A29A;
-  /* Secondary / Muted Text */
-  --color-text-dim: #78716C;
-  /* Low-contrast Subtle Text */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  --font-script: 'Caveat', cursive;
+  /* Accessible Typography on Ink/Plum */
+  --color-text-main: #F7F4EF;
+  --color-text-primary: #F7F4EF;
+  --color-text-muted: #D8CDE8;
+  --color-text-dim: #A7B8A1;
 
-  /* Growth & Success Metrics (Sparingly for +44x, revenue tags) */
-  --color-success: #4ADE80;
-  /* Vibrant Growth Green */
-  --color-growth: #4ADE80;
-  --color-growth-bg: rgba(74, 222, 128, 0.12);
-  --color-growth-border: rgba(74, 222, 128, 0.35);
-  --color-alert: #EF5B5B;
+  /* Semantic Accents */
+  --color-success: #A7B8A1;
+  --color-growth: #A7B8A1;
+  --color-growth-bg: rgba(167, 184, 161, 0.14);
+  --color-growth-border: rgba(167, 184, 161, 0.35);
+  --color-alert: #E66B4E;
 
-  /* Borders, Dividers & Luxury Glows */
-  --color-border: #2A2520;
-  /* Warm Brown-Charcoal Border */
-  --color-border-subtle: #2A2520;
-  --color-border-glow: 0 0 12px rgba(212, 175, 55, 0.12);
-  --color-border-gold: rgba(212, 175, 55, 0.3);
-  --glass-bg: rgba(26, 21, 18, 0.75);
-  --glass-bg-card: rgba(20, 20, 20, 0.85);
-  --glass-blur: blur(16px);
-  --neon-glow: drop-shadow(0 0 14px rgba(212, 175, 55, 0.3));
-  --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.7);
-  --shadow-elevated: 0 24px 50px rgba(0, 0, 0, 0.85);
+  /* Restrained Editorial Borders */
+  --color-border: #33283F;
+  --color-border-subtle: #2C2536;
+  --color-border-glow: 0 0 0 1px rgba(216, 205, 232, 0.16);
+  --color-border-gold: rgba(216, 205, 232, 0.28);
+  --glass-bg: rgba(25, 23, 31, 0.92);
+  --glass-bg-card: rgba(34, 30, 43, 0.96);
+  --glass-blur: blur(8px);
+  --neon-glow: none;
+  --shadow-card: 0 8px 24px rgba(10, 9, 14, 0.35);
+  --shadow-elevated: 0 16px 36px rgba(10, 9, 14, 0.45);
 }
 
 /* ======================================================== */
-/* LIGHT THEME: ELVOORIQ — Premium Ivory × Gold Palette    */
+/* LIGHT THEME: ELVOORIQ — Warm Ivory, Ink & Persimmon      */
 /* ======================================================== */
 [data-theme='light'] {
   color-scheme: light;
 
-  /* Primary Accent: Luxury Gold (#C99524 -> #F4C95D) */
-  --color-primary: #C99524;
-  /* Luxury Gold */
-  --color-primary-hover: #F4C95D;
-  /* Champagne Gold */
-  --color-gold-start: #C99524;
-  --color-gold-end: #F4C95D;
-  --color-gold-gradient: linear-gradient(135deg, #C99524 0%, #F4C95D 100%);
-  --color-gold-gradient-hover: linear-gradient(135deg, #F4C95D 0%, #C99524 100%);
-  --color-gold-accent: #C99524;
-  --color-gold-glow: rgba(201, 149, 36, 0.22);
-  --color-gold-soft: #F8E7B0;
-  /* Pale Gold */
-  --color-gold-tint: #FFF5D6;
-  /* Warm Yellow */
+  --color-primary: #E66B4E;
+  --color-primary-hover: #D4583B;
+  --color-gold-start: #E66B4E;
+  --color-gold-end: #33283F;
+  --color-gold-gradient: linear-gradient(135deg, #E66B4E 0%, #D95A3C 100%);
+  --color-gold-gradient-hover: linear-gradient(135deg, #D4583B 0%, #C64D32 100%);
+  --color-gold-accent: #E66B4E;
+  --color-gold-glow: rgba(230, 107, 78, 0.18);
+  --color-gold-soft: #D8CDE8;
+  --color-gold-tint: #F7F4EF;
 
-  /* Foundations: Warm Ivory & Soft Cream */
-  --color-bg-base: #FCFAF5;
-  /* Warm Ivory */
-  --color-bg-space: #FCFAF5;
-  /* Main Background */
-  --color-bg-darker: #F7F2E8;
-  /* Soft Cream */
-  --color-bg-portal: #FCFAF5;
+  /* Foundations: Warm Ivory & Crisp White */
+  --color-bg-base: #F7F4EF;
+  --color-bg-space: #F7F4EF;
+  --color-bg-darker: #EFECE6;
+  --color-bg-portal: #F7F4EF;
   --color-bg-card: #FFFFFF;
-  /* Pure Surface White */
-  --color-bg-card-warm: #F7F2E8;
-  /* Soft Cream */
-  --color-bg-dark: #F7F2E8;
+  --color-bg-card-warm: #F7F4EF;
+  --color-bg-dark: #EFECE6;
 
-  /* Typography: Deep Navy/Charcoal & Slate */
-  --color-text-main: #111827;
-  /* Deep Navy/Charcoal */
-  --color-text-primary: #111827;
-  --color-text-muted: #526070;
-  /* Slate */
-  --color-text-dim: #8B8A83;
-  /* Warm Gray */
+  /* Typography: Ink Black & Deep Plum */
+  --color-text-main: #19171F;
+  --color-text-primary: #19171F;
+  --color-text-muted: #33283F;
+  --color-text-dim: #5C5566;
 
-  /* Growth & Success: Deep Emerald */
-  --color-success: #087F5B;
-  /* Deep Emerald */
-  --color-growth: #087F5B;
-  --color-growth-bg: #E4F5ED;
-  /* Mint Tint */
-  --color-growth-border: rgba(8, 127, 91, 0.35);
+  /* Semantic Accents */
+  --color-success: #3E5C45;
+  --color-growth: #3E5C45;
+  --color-growth-bg: rgba(167, 184, 161, 0.25);
+  --color-growth-border: rgba(62, 92, 69, 0.35);
+  --color-alert: #C4452B;
 
-  /* Live / Alert: Coral Red */
-  --color-alert: #EF5B5B;
-  /* Coral Red */
+  /* Restrained Editorial Borders */
+  --color-border: #E2DDD4;
+  --color-border-subtle: #E2DDD4;
+  --color-border-glow: 0 0 0 1px rgba(51, 40, 63, 0.12);
+  --color-border-gold: rgba(51, 40, 63, 0.22);
+  --glass-bg: rgba(247, 244, 239, 0.94);
+  --glass-bg-card: #FFFFFF;
+  --glass-blur: blur(8px);
+  --neon-glow: none;
+  --shadow-card: 0 4px 16px rgba(25, 23, 31, 0.05);
+  --shadow-elevated: 0 12px 28px rgba(25, 23, 31, 0.08);
+}
 
-  /* Borders, Dividers & Luxury Glows: Soft Gold/Gray */
-  --color-border: #E9DFCA;
-  /* Soft Gold/Gray */
-  --color-border-subtle: #E9DFCA;
-  --color-border-glow: 0 0 14px rgba(201, 149, 36, 0.16);
-  --color-border-gold: rgba(201, 149, 36, 0.35);
-  --glass-bg: rgba(252, 250, 245, 0.9);
-  --glass-bg-card: rgba(255, 255, 255, 0.94);
-  --glass-blur: blur(16px);
-  --neon-glow: drop-shadow(0 0 10px rgba(201, 149, 36, 0.22));
-  --shadow-card: 0 10px 30px rgba(17, 24, 39, 0.05), 0 1px 3px rgba(17, 24, 39, 0.03);
-  --shadow-elevated: 0 18px 45px rgba(201, 149, 36, 0.1), 0 4px 12px rgba(17, 24, 39, 0.05);
+/* WCAG 2.2 AA Focus & Reduced Motion Support */
+:focus-visible {
+  outline: 2px solid var(--color-persimmon);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--color-persimmon) !important;
+}
+
+.btn-primary,
+.btn-cta,
+.submit-btn {
+  color: var(--color-ink) !important;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Universal Webkit/Blink/Gecko dark autofill fix */
@@ -150,7 +173,7 @@ select:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px #141414 inset !important;
   -webkit-text-fill-color: #F5F5F0 !important;
   caret-color: #D4AF37 !important;
-  border-color: rgba(212, 175, 55, 0.4) !important;
+  border-color: rgba(230, 107, 78, 0.4) !important;
   color: #F5F5F0 !important;
   transition: background-color 5000s ease-in-out 0s;
 }
@@ -276,7 +299,7 @@ button {
   right: 24px;
   z-index: 88;
   background: rgba(18, 18, 18, 0.88);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(230, 107, 78, 0.35);
   color: #FFE57F;
   padding: 7px 14px;
   border-radius: 9999px;
@@ -302,7 +325,7 @@ button {
 .replay-intro-pill:hover {
   border-color: #D4AF37;
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 6px 24px rgba(230, 107, 78, 0.3);
 }
 
 @media (max-width: 600px) {

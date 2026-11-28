@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { processAndRouteLead } = require('../modules/leadEngine');
 const { parseUserAgent } = require('../utils/deviceParser');
+const { getSecret } = require('../config/secrets');
 
 exports.startSession = async (req, res) => {
   try {
@@ -137,9 +138,17 @@ exports.register = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Required parameters (name, email, password) are missing.' });
     }
 
-    // Check if user already exists
-    const existingUser = await prisma.user.findUnique({ 
-      where: { email } 
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
+    }
+    if (String(reg_password).length < 8) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 8 characters long.' });
+    }
+
+    // Check if user already exists (case-insensitive)
+    const existingUser = await prisma.user.findFirst({
+      where: { email: { equals: normalizedEmail, mode: 'insensitive' } }
     });
     
     if (existingUser) {
@@ -150,19 +159,19 @@ exports.register = async (req, res) => {
     const salt = await bcrypt.genSalt(12);
     const hashedPassword = await bcrypt.hash(reg_password, salt);
 
-    const targetedRole = ['ADMIN', 'EMPLOYEE', 'CREATOR'].includes(role) ? role : 'CREATOR';
-    // Hardened Rule: Administrative profiles must default to PENDING & disabled status
-    const shouldHoldApproval = ['ADMIN', 'EMPLOYEE'].includes(targetedRole);
-    const initialStatus = shouldHoldApproval ? 'PENDING' : 'ACTIVE';
-    const initialEnabled = !shouldHoldApproval; // Creators auto-enabled
+    // Public self-registration always provisions CREATOR accounts; staff accounts are created via Admin/HR
+    const targetedRole = 'CREATOR';
+    const shouldHoldApproval = false;
+    const initialStatus = 'ACTIVE';
+    const initialEnabled = true;
 
     // Generate unique handle if not provided
-    const cleanHandle = handle || (email ? email.split('@')[0] + '_' + Math.floor(100 + Math.random() * 900) : null);
+    const cleanHandle = handle || (normalizedEmail ? normalizedEmail.split('@')[0] + '_' + Math.floor(100 + Math.random() * 900) : null);
 
     // Create new user in Neon database
     const newUser = await prisma.user.create({
       data: {
-        email,
+        email: normalizedEmail,
         password: hashedPassword,
         fullName,
         whatsapp,
@@ -287,7 +296,7 @@ exports.register = async (req, res) => {
         status: newUser.status,
         sessionId: activeSessionId
       },
-      process.env.JWT_SECRET || 'secret',
+      getSecret('JWT_SECRET'),
       { expiresIn: '7d' }
     );
 
@@ -387,24 +396,7 @@ exports.login = async (req, res) => {
       return res.status(401).json({ success: false, message: 'Invalid credentials entered.' });
     }
 
-    let isMatch = await bcrypt.compare(loginPassword, user.password);
-    
-    // Enterprise fallback: seamless support for master clearance passwords
-    if (!isMatch && ['ADMIN', 'EMPLOYEE'].includes(user.role)) {
-      if (loginPassword === 'EnterpriseRosterGate2026!' || loginPassword === 'AdminDefaultSecret123!') {
-        isMatch = true;
-        try {
-          const salt = await bcrypt.genSalt(12);
-          const newHash = await bcrypt.hash(loginPassword, salt);
-          await prisma.user.update({
-            where: { id: user.id },
-            data: { password: newHash }
-          });
-        } catch (syncErr) {
-          console.warn('Password sync notice:', syncErr.message);
-        }
-      }
-    }
+    const isMatch = await bcrypt.compare(loginPassword, user.password);
 
     if (!isMatch) {
       return res.status(401).json({ success: false, message: 'Invalid credentials entered.' });
@@ -544,7 +536,7 @@ exports.login = async (req, res) => {
         status: user.status,
         sessionId: newSessionId
       },
-      process.env.JWT_SECRET || 'secret',
+      getSecret('JWT_SECRET'),
       { expiresIn: '12h' }
     );
 
@@ -628,7 +620,7 @@ exports.logout = async (req, res) => {
 
     if (authHeader && authHeader.startsWith('Bearer ')) {
       try {
-        const decoded = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET || 'secret');
+        const decoded = jwt.verify(authHeader.split(' ')[1], getSecret('JWT_SECRET'));
         userId = decoded.id;
         tokenSessionId = decoded.sessionId;
       } catch (e) {
@@ -865,6 +857,10 @@ exports.getMe = async (req, res) => {
         platform: user.platform,
         handle: user.handle,
         niche: user.niche,
+        country: user.country,
+        bio: user.bio,
+        socialUrl: user.socialUrl,
+        whatsapp: user.whatsapp,
         avatarUrl: user.avatarUrl,
         bannerUrl: user.bannerUrl,
         lastLoginAt: user.lastLoginAt,
@@ -883,5 +879,46 @@ exports.getMe = async (req, res) => {
   } catch (err) {
     console.error('Error in getMe:', err);
     res.status(500).json({ success: false, message: 'Failed to fetch current user session' });
+  }
+};
+
+exports.updateProfile = async (req, res) => {
+  try {
+    const prisma = req.prisma;
+    const userId = req.user.id;
+    const { fullName, country, platform, niche, socialUrl, whatsapp, bio } = req.body;
+
+    const updated = await prisma.user.update({
+      where: { id: userId },
+      data: {
+        ...(fullName !== undefined ? { fullName: String(fullName).trim() } : {}),
+        ...(country !== undefined ? { country: String(country).trim() } : {}),
+        ...(platform !== undefined ? { platform: String(platform).trim() } : {}),
+        ...(niche !== undefined ? { niche: String(niche).trim() } : {}),
+        ...(socialUrl !== undefined ? { socialUrl: String(socialUrl).trim() } : {}),
+        ...(whatsapp !== undefined ? { whatsapp: String(whatsapp).trim() } : {}),
+        ...(bio !== undefined ? { bio: String(bio).trim() } : {})
+      },
+      select: {
+        id: true,
+        fullName: true,
+        email: true,
+        role: true,
+        status: true,
+        isEnabled: true,
+        platform: true,
+        handle: true,
+        niche: true,
+        country: true,
+        bio: true,
+        socialUrl: true,
+        whatsapp: true
+      }
+    });
+
+    res.json({ success: true, message: 'Profile updated successfully.', user: updated });
+  } catch (err) {
+    console.error('Error updating profile:', err);
+    res.status(500).json({ success: false, message: 'Failed to update profile' });
   }
 };

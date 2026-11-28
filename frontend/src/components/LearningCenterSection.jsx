@@ -7,125 +7,108 @@ import './LearningCenterSection.css';
 
 const CATEGORIES = ['All', 'Beginner', 'Live Streaming Tips', 'Creator Guides', 'Tutorials', 'Success Stories'];
 
-// Curated Masterclass Catalog tailored for onboarding creators and brand face journeys
+// Curated Creator Resource Modules prepared by Elvooriq
 const MASTERCLASS_CATALOG = [
   {
     id: 'masterclass-1',
-    title: 'The Creator-to-Brand-Face Transition: Building High-Ticket Equity',
+    title: 'Building a Creator Media Kit for Brand Collaborations',
     youtubeUrl: 'https://youtu.be/HBYkbqACOBg',
-    category: 'Success Stories',
-    level: 'MASTERCLASS',
-    duration: '18:45',
-    views: '340K views',
-    coach: 'Vanessa Lau',
-    coachRole: 'Personal Brand & Executive Strategist',
-    description: 'The exact step-by-step roadmap to graduate from low-margin affiliate deals to high-ticket equity partnerships and multi-year brand ambassadorships.',
+    category: 'Creator Guides',
+    level: 'GUIDE',
+    duration: 'Module 01',
+    views: 'Creator Onboarding',
+    coach: 'Elvooriq Creator Ops',
+    coachRole: 'Creator Onboarding & Strategy',
+    description: 'How to organize your audience demographics, content formats, and collaboration availability into a clear, brand-ready media kit.',
     takeaways: [
-      'Repositioning your creator persona from general entertainer to trusted industry authority',
-      'The 3-tier brand portfolio model: Retainers, Commercial Licensing, and Equity',
-      'How to approach luxury fashion & beauty houses with a high-conversion editorial media kit'
+      'Presenting authentic audience engagement and niche focus without inflated vanity metrics',
+      'Structuring sponsored integration, licensing, and usage-right expectations',
+      'Preparing consistent visual and editorial samples for brand evaluation'
     ]
   },
   {
     id: 'masterclass-2',
-    title: 'Studio-Grade Transcoding & Multi-RTMP Live Streaming Setup',
+    title: 'Foundational Live Streaming Setup: Audio, Lighting & Bitrate',
     youtubeUrl: 'https://youtu.be/i8GoqRYutJk',
     category: 'Live Streaming Tips',
-    level: 'PRO WORKSHOP',
-    duration: '24:10',
-    views: '520K views',
-    coach: 'Think Media Pro',
-    coachRole: 'Lead Broadcast Systems Engineer',
-    description: 'Comprehensive technical walkthrough for low-latency live broadcast, multi-camera switching, audio mastering, and simultaneous multi-platform RTMP ingest.',
+    level: 'WORKSHOP',
+    duration: 'Module 02',
+    views: 'Broadcast Prep',
+    coach: 'Elvooriq Creator Ops',
+    coachRole: 'Technical Creator Support',
+    description: 'Practical technical checklist for stable live broadcasts: microphone placement, lighting balance, and encoder settings.',
     takeaways: [
-      'Optimizing OBS Studio & hardware encoders for zero dropped frames at 4K 60FPS',
-      'Simulcasting to YouTube, Twitch, and Bigo Live using high-availability cloud RTMP relays',
-      'Broadcast mic gating, compression, and room acoustics for crystal-clear voice clarity'
+      'Configuring OBS Studio and encoder bitrates for stable stream delivery',
+      'Basic microphone gating and room acoustic improvements for clear voice audio',
+      'Pre-stream scene and alert testing before going live'
     ]
   },
   {
     id: 'masterclass-3',
-    title: '10 Live Streaming Rules to Double Superchats & Viewer Watch Time',
+    title: 'Structuring Live Stream Segments for Returning Viewers',
     youtubeUrl: 'https://youtu.be/ZXwpWEbAmd0',
     category: 'Live Streaming Tips',
-    level: 'TACTICAL GUIDE',
-    duration: '14:22',
-    views: '280K views',
-    coach: 'ELVOORIQ Live Ops',
-    coachRole: 'Talent Growth & Engagement Director',
-    description: 'Psychological triggers and stream segment structuring that turn casual stream lurkers into hyper-engaged subscribers and recurring donors.',
+    level: 'GUIDE',
+    duration: 'Module 03',
+    views: 'Live Format',
+    coach: 'Elvooriq Creator Ops',
+    coachRole: 'Community & Format Support',
+    description: 'Simple stream pacing and community moderation practices that help viewers follow along and feel welcome.',
     takeaways: [
-      'Dynamic stream pacing: The 7-minute re-hook cycle to slash viewer drop-off',
-      'Gamifying donor interactions and custom on-screen visual alerts for 4x superchat lift',
-      'Building genuine parasocial trust while maintaining strong personal boundaries and creator privacy'
+      'Opening broadcasts with clear context for new and returning viewers',
+      'Setting clear chat moderation guidelines and boundary standards',
+      'Reviewing stream retention patterns to refine future segments'
     ]
   },
   {
     id: 'masterclass-4',
-    title: 'Contract Safeguarding & Negotiating 6-Figure Brand Deals',
+    title: 'Understanding Creator Contracts, Licensing & Usage Rights',
     youtubeUrl: 'https://youtu.be/JDJRpgkmP4s',
     category: 'Creator Guides',
-    level: 'LEGAL & BIZ',
-    duration: '28:15',
-    views: '410K views',
-    coach: 'Colin & Samir',
-    coachRole: 'Creator Economy Analysts & Agents',
-    description: 'Master contract negotiations: identifying predatory rights grabs, perpetual exclusivity clauses, and turning one-off posts into guaranteed annual revenue.',
+    level: 'BASICS',
+    duration: 'Module 04',
+    views: 'Commercial Terms',
+    coach: 'Elvooriq Creator Ops',
+    coachRole: 'Partnership Coordination',
+    description: 'Key clauses every creator should review before signing brand agreements, including exclusivity, deliverables, and IP ownership.',
     takeaways: [
-      'How to calculate and justify your commercial licensing rate beyond standard CPMs',
-      'Red flag clauses in brand contracts: Perpetual likeness rights, AI training grants, and harsh indemnities',
-      'Negotiation scripts to flip $2,000 gifted collabs into $25,000 multi-asset campaigns'
+      'Distinguishing organic post deliverables from paid usage and whitelisting rights',
+      'Spotting overly broad exclusivity or perpetual likeness clauses',
+      'Defining clear revision limits and payment milestones'
     ]
   },
   {
     id: 'masterclass-5',
-    title: 'New Creator Onboarding: Essential Gear, Lighting & Audio',
+    title: 'New Creator Onboarding: Essential Gear & Framing',
     youtubeUrl: 'https://youtu.be/WIDcjJkZInI',
     category: 'Beginner',
     level: 'ONBOARDING',
-    duration: '12:50',
-    views: '195K views',
-    coach: 'Sara Dietschy',
-    coachRole: 'Production & Hardware Mentor',
-    description: 'The essential starter blueprint for newly onboarded creators: choosing the best cameras, key lights, microphones, and framing without overspending.',
+    duration: 'Module 05',
+    views: 'Starter Setup',
+    coach: 'Elvooriq Creator Ops',
+    coachRole: 'Production Support',
+    description: 'Practical starter recommendations for cameras, key lighting, and microphones tailored to your content format.',
     takeaways: [
-      '3-point cinematic lighting setup using budget-friendly softboxes and warm backlights',
-      'USB vs. XLR audio breakdown: Best audio gear under $150 that punches above its weight',
-      'Camera composition, lens focal lengths, and framing secrets for magnetic screen presence'
+      'Three-point lighting fundamentals with compact studio fixtures',
+      'Selecting reliable USB or XLR microphones for your recording space',
+      'Camera framing and eye-line basics for direct-to-camera delivery'
     ]
   },
   {
     id: 'masterclass-6',
-    title: 'Audience Retention: The 15-Second Hook & Story Pacing Formula',
+    title: 'Short-Form & Long-Form Hook Structure',
     youtubeUrl: 'https://youtu.be/AQh2eC5H3tc',
     category: 'Tutorials',
-    level: 'VIRAL PACING',
-    duration: '16:35',
-    views: '680K views',
-    coach: 'Ali Abdaal',
-    coachRole: 'Algorithm & Hook Architects',
-    description: 'The science behind first-frame engagement, narrative tension, and hook design that boosted our creators average retention rate from 24% to 78%.',
+    level: 'TUTORIAL',
+    duration: 'Module 06',
+    views: 'Content Pacing',
+    coach: 'Elvooriq Creator Ops',
+    coachRole: 'Editorial & Content Support',
+    description: 'How to frame the first 10–15 seconds of a video so viewers immediately understand the topic and value.',
     takeaways: [
-      'The 3 hook types: Visual Disruption, Curiosity Gap, and High-Stakes Declarations',
-      'B-roll pacing and micro-cuts that reset audience dopamine every 4-6 seconds',
-      'Thumbnail-to-video seamless flow: Eliminating the 5-second intro drop-off cliff'
-    ]
-  },
-  {
-    id: 'masterclass-7',
-    title: 'Building Your D2C Brand: Turning Followers into Equity',
-    youtubeUrl: 'https://youtu.be/KLBIVfHgD4o',
-    category: 'Success Stories',
-    level: 'VENTURE LAB',
-    duration: '22:40',
-    views: '310K views',
-    coach: 'ELVOORIQ Venture Lab',
-    coachRole: 'Product Incubation & Equity Team',
-    description: 'Case study on how our creators incubated and launched ethical beauty lines, digital products, and physical merchandise with $1M+ year-one revenues.',
-    takeaways: [
-      'Validating audience demand before manufacturing a single unit of inventory',
-      'White-label vs. Custom Formulation: Margins, MOQ, and quality control',
-      'Launch strategy: Teaser campaigns that sell out entire production runs in 48 hours'
+      'Aligning titles, thumbnails, and opening lines so viewers get what was promised',
+      'Eliminating slow preambles in favor of clear visual context',
+      'Reviewing audience retention graphs to spot early drop-off points'
     ]
   }
 ];

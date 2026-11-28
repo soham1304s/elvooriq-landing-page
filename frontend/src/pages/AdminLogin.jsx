@@ -145,7 +145,7 @@ const AdminLogin = () => {
           <div className="security-telemetry-badge-card" style={{
             marginTop: '20px',
             background: 'rgba(3, 5, 6, 0.75)',
-            border: '1px solid rgba(212, 175, 55, 0.25)',
+            border: '1px solid rgba(230, 107, 78, 0.25)',
             borderRadius: '10px',
             padding: '12px 16px',
             fontSize: '11px',

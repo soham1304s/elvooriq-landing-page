@@ -50,7 +50,7 @@ export default function HeroCanvasBackground() {
       mouse.y += (mouse.ty - mouse.y) * 0.08;
 
       // 1. Draw Subtle Geometric Grid
-      const gridStroke = isLight ? 'rgba(201, 149, 36, 0.04)' : 'rgba(212, 175, 55, 0.03)';
+      const gridStroke = isLight ? 'rgba(201, 149, 36, 0.04)' : 'rgba(230, 107, 78, 0.03)';
       ctx.strokeStyle = gridStroke;
       ctx.lineWidth = 1;
       const gridSize = 90;
@@ -73,7 +73,7 @@ export default function HeroCanvasBackground() {
       const orbY = height / 3 + Math.cos(time) * 100;
       const grad1 = ctx.createRadialGradient(orbX, orbY, 10, orbX, orbY, 480);
       const orbAlpha = isLight ? '0.07' : '0.10';
-      grad1.addColorStop(0, isLight ? `rgba(201, 149, 36, ${orbAlpha})` : `rgba(212, 175, 55, ${orbAlpha})`);
+      grad1.addColorStop(0, isLight ? `rgba(201, 149, 36, ${orbAlpha})` : `rgba(230, 107, 78, ${orbAlpha})`);
       grad1.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = grad1;
       ctx.beginPath();
@@ -81,7 +81,7 @@ export default function HeroCanvasBackground() {
       ctx.fill();
 
       // 3. Render Drift Starfield Nodes & Connections
-      const goldRgb = isLight ? '201, 149, 36' : '212, 175, 55';
+      const goldRgb = isLight ? '201, 149, 36' : '230, 107, 78';
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;

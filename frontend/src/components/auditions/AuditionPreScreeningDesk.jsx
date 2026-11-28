@@ -51,7 +51,7 @@ export default function AuditionPreScreeningDesk({ onOpenContractModal }) {
   const fetchCandidates = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/auditions/candidates', { headers });
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/auditions/candidates`, { headers });
       if (res.data.success && res.data.candidates) {
         setCandidates(res.data.candidates);
         if (res.data.candidates.length > 0 && !selectedCandidate) {
@@ -73,7 +73,7 @@ export default function AuditionPreScreeningDesk({ onOpenContractModal }) {
     setAnalyzing(true);
     try {
       const res = await axios.post(
-        `http://localhost:5000/api/auditions/lead/${selectedCandidate.id}/audition`,
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/auditions/lead/${selectedCandidate.id}/audition`,
         {
           transcript: selectedCandidate.auditionTape?.transcript,
           durationSec: selectedCandidate.auditionTape?.durationSec || 60,
@@ -95,7 +95,7 @@ export default function AuditionPreScreeningDesk({ onOpenContractModal }) {
     if (!selectedCandidate?.auditionTape?.id) return;
     try {
       const res = await axios.post(
-        `http://localhost:5000/api/auditions/${selectedCandidate.auditionTape.id}/evaluate`,
+        `${import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:5000')}/api/auditions/${selectedCandidate.auditionTape.id}/evaluate`,
         { status, notes: `Evaluated as ${status} by talent reviewer` },
         { headers }
       );

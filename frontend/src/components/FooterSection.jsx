@@ -24,21 +24,18 @@ const FooterSection = () => {
           <motion.div variants={fadeInUp} className="footer-brand-col">
             <div className="footer-logo">
               <Link to="/">
-                <img 
-                  src={logoImg} 
-                  alt="ELVOORIQ Logo" 
-                  style={{ height: '80px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 0 16px rgba(229, 193, 88, 0.25))' }} 
+                <img
+                  src={logoImg}
+                  alt="ELVOORIQ Logo"
+                  style={{ height: '80px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 0 16px rgba(216, 205, 232, 0.25))' }}
                 />
               </Link>
             </div>
             <p className="footer-description">
-              The premier talent management and live streaming platform built exclusively for women creators worldwide.
+              A creator-focused company launched in 2026, working to build meaningful connections between creators, digital communities, and brands.
             </p>
             <div className="footer-socials">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram"><Camera size={18} /></a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Twitter"><Hash size={18} /></a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Youtube"><Video size={18} /></a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn"><Briefcase size={18} /></a>
+              <a href="mailto:hr@elvooriq.com" className="social-link" aria-label="Email ELVOORIQ">hr@elvooriq.com</a>
             </div>
           </motion.div>
 

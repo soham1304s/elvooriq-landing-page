@@ -79,7 +79,7 @@ const SplitLogin = () => {
         } else if (response.data.user?.role === 'EMPLOYEE') {
           navigate('/workspace-portal');
         } else {
-          navigate('/');
+          navigate('/dashboard');
         }
       }
     } catch (err) {
@@ -117,22 +117,22 @@ const SplitLogin = () => {
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
               </svg>
-              <h3>1,500+</h3>
-              <p>Active Creators</p>
+              <h3>2026</h3>
+              <p>Launched</p>
             </div>
             <div className="sl-stat-card">
               <svg className="stat-icon green" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
                 <polyline points="16 7 22 7 22 13"></polyline>
               </svg>
-              <h3>₹100Cr+</h3>
-              <p>Revenue Generated</p>
+              <h3>100%</h3>
+              <p>Creator IP Ownership</p>
             </div>
             <div className="sl-stat-card">
               <svg className="stat-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
-              <h3>98%</h3>
+              <h3>1:1</h3>
               <p>Satisfaction Rate</p>
             </div>
           </div>

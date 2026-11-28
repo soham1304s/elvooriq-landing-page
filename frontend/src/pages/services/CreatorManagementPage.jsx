@@ -17,10 +17,10 @@ const CreatorManagementPage = () => {
   return (
     <PageLayout>
       <div className="page-hero hero-creator-management">
-        <div className="page-hero-badge">OUR CORE SERVICE</div>
-        <h1 className="page-hero-title">Premier <span className="title-accent">Creator Management</span></h1>
+        <div className="page-hero-badge">CORE SERVICE</div>
+        <h1 className="page-hero-title">Creator <span className="title-accent">Management</span></h1>
         <p className="page-hero-subtitle">
-          End-to-end talent representation tailored exclusively for women creators, empowering you to turn passion into a sustainable multi-million dollar brand.
+          Structured onboarding, brand coordination, and contract review built in 2026 to help independent creators grow sustainably.
         </p>
       </div>
 

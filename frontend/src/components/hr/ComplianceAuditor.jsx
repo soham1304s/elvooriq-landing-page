@@ -149,10 +149,10 @@ export default function ComplianceAuditor({ refreshSignal }) {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            style={{ marginBottom: '20px', padding: '16px 20px', borderRadius: '12px', background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(16, 185, 129, 0.15))', border: '1px solid rgba(212, 175, 55, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}
+            style={{ marginBottom: '20px', padding: '16px 20px', borderRadius: '12px', background: 'linear-gradient(135deg, rgba(230, 107, 78, 0.2), rgba(16, 185, 129, 0.15))', border: '1px solid rgba(230, 107, 78, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(212, 175, 55, 0.25)', border: '1px solid #D4AF37', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5eead4' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(230, 107, 78, 0.25)', border: '1px solid #D4AF37', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5eead4' }}>
                 <Sparkles size={20} />
               </div>
               <div>
@@ -184,7 +184,7 @@ export default function ComplianceAuditor({ refreshSignal }) {
       {/* Candidates List */}
       {loading ? (
         <div style={{ textAlign: 'center', padding: '64px 0', color: '#64748b' }}>
-          <div style={{ width: '32px', height: '32px', border: '3px solid rgba(212, 175, 55, 0.3)', borderTopColor: '#D4AF37', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
+          <div style={{ width: '32px', height: '32px', border: '3px solid rgba(230, 107, 78, 0.3)', borderTopColor: '#D4AF37', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
           <p style={{ fontSize: '0.78rem' }}>Loading compliance audit rosters...</p>
         </div>
       ) : filteredCandidates.length === 0 ? (
@@ -307,7 +307,7 @@ export default function ComplianceAuditor({ refreshSignal }) {
                               href={`/onboard/${candidate.id}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', background: 'rgba(212, 175, 55, 0.15)', border: '1px solid rgba(212, 175, 55, 0.4)', color: '#D4AF37', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, textDecoration: 'none' }}
+                              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', background: 'rgba(230, 107, 78, 0.15)', border: '1px solid rgba(230, 107, 78, 0.4)', color: '#D4AF37', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, textDecoration: 'none' }}
                             >
                               Open Portal Link
                             </a>

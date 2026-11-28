@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { getSecret } = require('../config/secrets');
 
 /**
  * Middleware to authenticate JWT and enforce specific role permissions.
@@ -13,7 +14,7 @@ const authorize = (allowedRoles = []) => {
       }
 
       const token = authHeader.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
+      const decoded = jwt.verify(token, getSecret('JWT_SECRET'));
       
       // Inject decoded user details into the request scope
       req.user = decoded;
