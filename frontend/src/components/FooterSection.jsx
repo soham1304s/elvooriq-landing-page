@@ -45,11 +45,11 @@ const FooterSection = () => {
             <motion.div variants={fadeInUp} className="footer-links-col">
               <h4 className="footer-col-title">PLATFORM</h4>
               <ul className="footer-links">
+                <li><Link to="/live">ELVOORIQ LIVE</Link></li>
+                <li><Link to="/creators/apply">Apply as Creator</Link></li>
+                <li><Link to="/brands">For Brands</Link></li>
                 <li><Link to="/login">Creator Dashboard</Link></li>
                 <li><Link to="/platform/live-streaming">Live Streaming</Link></li>
-                <li><Link to="/platform/analytics">Analytics</Link></li>
-                <li><Link to="/platform/brand-marketplace">Brand Marketplace</Link></li>
-                <li><Link to="/platform/mobile-app">Mobile App</Link></li>
               </ul>
             </motion.div>
 
@@ -91,12 +91,12 @@ const FooterSection = () => {
             <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/terms-of-service">Terms of Service</Link>
             <span className="footer-location" title="50-1, Vishwakarma Nagar, Sector 10A, Gurugram, Haryana 122001, India">
-              <MapPin size={14} className="location-icon" /> Gurugram HQ, India
+              <MapPin size={14} className="location-icon" /> Sector 10A, Gurugram, Haryana 122001, India • +91 7665761616
             </span>
           </div>
 
           <div className="footer-bottom-right">
-            &copy; 2026 ELVOORIQ. All rights reserved. Built for women who lead.
+            &copy; 2026 ELVOORIQ. All rights reserved. No upfront creator fees.
           </div>
         </motion.div>
 

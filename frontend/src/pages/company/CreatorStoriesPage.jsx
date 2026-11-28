@@ -69,7 +69,7 @@ const CreatorStoriesPage = () => {
                 <div className="card-image-gradient"></div>
                 <div className="card-badge-top">
                   <span className="case-journey-tag">{story.journey}</span>
-                  <span className="case-multiplier-pill">{story.badge || '+44x Growth'}</span>
+                  <span className="case-multiplier-pill">{story.badge || 'Workflow Overview'}</span>
                 </div>
               </div>
 
