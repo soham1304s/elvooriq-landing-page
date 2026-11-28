@@ -30,6 +30,10 @@ const CreatorStudioPage = lazy(() => import('./pages/live/CreatorStudioPage'));
 const CreatorEarningsPage = lazy(() => import('./pages/live/CreatorEarningsPage'));
 const AdminLiveConsolePage = lazy(() => import('./pages/live/AdminLiveConsolePage'));
 
+// Lazy-loaded SEO Acquisition Pages
+const CreatorApplyPage = lazy(() => import('./pages/seo/CreatorApplyPage'));
+const BrandsPartnerPage = lazy(() => import('./pages/seo/BrandsPartnerPage'));
+
 // Lazy-loaded Platform, Service, Company & Legal Pages
 const LiveStreamingPage = lazy(() => import('./pages/platform/LiveStreamingPage'));
 const AnalyticsPage = lazy(() => import('./pages/platform/AnalyticsPage'));
@@ -178,6 +182,10 @@ function App() {
                   </RoleRoute>
                 }
               />
+
+              {/* Dedicated SEO Acquisition Routes */}
+              <Route path="/creators/apply" element={<CreatorApplyPage />} />
+              <Route path="/brands" element={<BrandsPartnerPage />} />
 
               {/* Platform Routes */}
               <Route path="/platform/live-streaming" element={<LiveStreamingPage />} />
