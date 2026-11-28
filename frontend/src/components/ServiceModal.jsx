@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
   X,
@@ -127,9 +128,18 @@ const ServiceModal = ({ service, totalServices, currentIndex, onClose, onPrev, o
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, onPrev, onNext]);
 
+  // Lock body scroll when modal is active
+  useEffect(() => {
+    const originalStyle = window.getComputedStyle(document.body).overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = originalStyle;
+    };
+  }, []);
+
   if (!service) return null;
 
-  return (
+  return createPortal(
     <motion.div
       className="service-modal-overlay"
       initial={{ opacity: 0 }}
@@ -275,7 +285,8 @@ const ServiceModal = ({ service, totalServices, currentIndex, onClose, onPrev, o
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 };
 

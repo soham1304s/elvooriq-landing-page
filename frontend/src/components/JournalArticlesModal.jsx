@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -69,7 +70,7 @@ const JournalArticlesModal = ({ initialArticleId = null, onClose }) => {
     return matchesCategory && matchesSearch;
   });
 
-  return (
+  return createPortal(
     <motion.div
       className="journal-modal-overlay"
       initial={{ opacity: 0 }}
@@ -347,7 +348,8 @@ const JournalArticlesModal = ({ initialArticleId = null, onClose }) => {
           </button>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 };
 

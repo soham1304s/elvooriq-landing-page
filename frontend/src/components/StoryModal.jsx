@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
   X,
@@ -68,7 +69,7 @@ const StoryModal = ({ story, totalStories, currentIndex, onClose, onPrev, onNext
 
   if (!story) return null;
 
-  return (
+  return createPortal(
     <motion.div
       className="story-modal-overlay"
       initial={{ opacity: 0 }}
@@ -268,7 +269,8 @@ const StoryModal = ({ story, totalStories, currentIndex, onClose, onPrev, onNext
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 };
 
