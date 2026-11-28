@@ -61,7 +61,7 @@ const LeaderboardsPage = () => {
                 <strong>{t.teamName}</strong>
               </div>
               <div style={{ fontSize: '1.4rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>{t.totalScore} pts</div>
-              <div style={{ fontSize: '0.82rem', color: '#A7B8A1' }}>{t.sessions} verified sessions</div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--color-success)' }}>{t.sessions} verified sessions</div>
             </div>
           ))}
         </div>
@@ -82,7 +82,7 @@ const LeaderboardsPage = () => {
           <tbody>
             {entries.length === 0 ? (
               <tr>
-                <td colSpan={6} style={{ textAlign: 'center', color: '#D8CDE8', padding: 28 }}>
+                <td colSpan={6} style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: 28 }}>
                   No verified scores recorded for this filter yet. Play a free game in the Play Zone to set the first score!
                 </td>
               </tr>

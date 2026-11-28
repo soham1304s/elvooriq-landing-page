@@ -7,10 +7,10 @@ const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'ht
 
 const GAME_ICONS = {
   'quick-quiz': <Zap size={22} color="#E66B4E" />,
-  'word-challenge': <Type size={22} color="#D8CDE8" />,
-  'creator-trivia': <Brain size={22} color="#A7B8A1" />,
+  'word-challenge': <Type size={22} color="var(--color-text-muted)" />,
+  'creator-trivia': <Brain size={22} color="var(--color-success)" />,
   'reaction-challenge': <MousePointerClick size={22} color="#E66B4E" />,
-  'team-challenge': <Users size={22} color="#A7B8A1" />
+  'team-challenge': <Users size={22} color="var(--color-success)" />
 };
 
 const PlayZonePage = () => {
@@ -150,15 +150,15 @@ const PlayZonePage = () => {
       )}
 
       {result && (
-        <div className="el-card" style={{ borderColor: '#A7B8A1', marginBottom: 24 }}>
+        <div className="el-card" style={{ borderColor: 'var(--color-success)', marginBottom: 24 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <CheckCircle2 size={22} color="#A7B8A1" />
+            <CheckCircle2 size={22} color="var(--color-success)" />
             <h3 style={{ margin: 0, fontFamily: 'Manrope, sans-serif' }}>Server-Verified Result</h3>
           </div>
-          <p style={{ margin: 0, color: '#D8CDE8' }}>
-            Score: <strong style={{ color: '#F7F4EF' }}>{result.score}</strong> • Accuracy:{' '}
-            <strong style={{ color: '#F7F4EF' }}>{result.accuracy}%</strong> • Duration:{' '}
-            <strong style={{ color: '#F7F4EF' }}>{(result.durationMs / 1000).toFixed(1)}s</strong>
+          <p style={{ margin: 0, color: 'var(--color-text-muted)' }}>
+            Score: <strong style={{ color: 'var(--color-text-primary)' }}>{result.score}</strong> • Accuracy:{' '}
+            <strong style={{ color: 'var(--color-text-primary)' }}>{result.accuracy}%</strong> • Duration:{' '}
+            <strong style={{ color: 'var(--color-text-primary)' }}>{(result.durationMs / 1000).toFixed(1)}s</strong>
             {result.teamName ? ` • ${result.teamName}` : ''}
           </p>
         </div>
@@ -177,7 +177,7 @@ const PlayZonePage = () => {
             activeSession.game.slug === 'team-challenge') && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               {activeSession.payload.questions.map((q, idx) => (
-                <div key={q.id} style={{ padding: 14, borderRadius: 12, background: '#141219', border: '1px solid #33283F' }}>
+                <div key={q.id} style={{ padding: 14, borderRadius: 12, background: 'var(--color-bg-darker)', border: '1px solid var(--color-border)' }}>
                   <div style={{ fontWeight: 600, marginBottom: 10 }}>
                     {idx + 1}. {q.prompt}
                   </div>
@@ -205,14 +205,14 @@ const PlayZonePage = () => {
           {activeSession.game.slug === 'word-challenge' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {activeSession.payload.words.map((w, idx) => (
-                <div key={w.id} style={{ padding: 14, borderRadius: 12, background: '#141219', border: '1px solid #33283F' }}>
+                <div key={w.id} style={{ padding: 14, borderRadius: 12, background: 'var(--color-bg-darker)', border: '1px solid var(--color-border)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                     <strong style={{ letterSpacing: '0.14em', color: '#E66B4E' }}>
                       {idx + 1}. {w.scrambled}
                     </strong>
-                    <span style={{ fontSize: '0.8rem', color: '#A7B8A1' }}>{w.length} letters</span>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--color-success)' }}>{w.length} letters</span>
                   </div>
-                  <div style={{ fontSize: '0.84rem', color: '#D8CDE8', marginBottom: 8 }}>Hint: {w.hint}</div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--color-text-muted)', marginBottom: 8 }}>Hint: {w.hint}</div>
                   <input
                     className="el-input"
                     placeholder="Type unscrambled word..."
@@ -229,7 +229,7 @@ const PlayZonePage = () => {
 
           {activeSession.game.slug === 'reaction-challenge' && (
             <div style={{ textAlign: 'center', padding: 24 }}>
-              <p style={{ color: '#D8CDE8', marginBottom: 16 }}>
+              <p style={{ color: 'var(--color-text-muted)', marginBottom: 16 }}>
                 Round {Math.min(reactionTimes.length + 1, 5)} of 5 — Wait for the pad to turn Persimmon, then click!
               </p>
               <button
@@ -239,7 +239,7 @@ const PlayZonePage = () => {
                   maxWidth: 420,
                   height: 150,
                   borderRadius: 16,
-                  border: '2px solid #33283F',
+                  border: '2px solid var(--color-border)',
                   background: reactionPhase === 'go' ? '#E66B4E' : '#221D2B',
                   color: '#FFFFFF',
                   fontSize: '1.2rem',
@@ -264,12 +264,12 @@ const PlayZonePage = () => {
                 <span className="el-badge el-badge-sage">FREE TO PLAY</span>
               </div>
               <h3 style={{ margin: '0 0 8px', fontFamily: 'Manrope, sans-serif' }}>{g.title}</h3>
-              <p style={{ margin: '0 0 12px', color: '#D8CDE8', fontSize: '0.88rem', lineHeight: 1.55 }}>{g.description}</p>
-              <p style={{ margin: '0 0 14px', color: '#A7B8A1', fontSize: '0.8rem' }}>{g.rules}</p>
+              <p style={{ margin: '0 0 12px', color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.55 }}>{g.description}</p>
+              <p style={{ margin: '0 0 14px', color: 'var(--color-success)', fontSize: '0.8rem' }}>{g.rules}</p>
 
               {g.slug === 'team-challenge' && (
                 <div style={{ marginBottom: 14 }}>
-                  <label style={{ fontSize: '0.78rem', color: '#D8CDE8', display: 'block', marginBottom: 4 }}>Choose Team</label>
+                  <label style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', display: 'block', marginBottom: 4 }}>Choose Team</label>
                   <select className="el-select" value={teamName} onChange={(e) => setTeamName(e.target.value)}>
                     <option value="Team Persimmon">Team Persimmon</option>
                     <option value="Team Lavender">Team Lavender</option>
@@ -279,8 +279,8 @@ const PlayZonePage = () => {
               )}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid #33283F' }}>
-              <div style={{ fontSize: '0.82rem', color: '#D8CDE8' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--color-border)' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>
                 Best: <strong>{g.personalBest || 0}</strong> pts
               </div>
               <button className="el-btn-primary" onClick={() => startGame(g.slug)} style={{ padding: '9px 16px', fontSize: '0.86rem' }}>

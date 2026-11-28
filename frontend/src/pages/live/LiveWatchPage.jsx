@@ -235,7 +235,7 @@ const LiveWatchPage = () => {
                     ? 'Broadcast Has Ended'
                     : 'Waiting for Creator to Go Live'}
                 </h2>
-                <p style={{ margin: 0, color: '#D8CDE8', fontSize: '0.9rem' }}>
+                <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
                   {stream?.title || 'Loading session details...'}
                 </p>
               </div>
@@ -267,7 +267,7 @@ const LiveWatchPage = () => {
                 <h1 style={{ margin: '0 0 6px', fontFamily: 'Manrope, sans-serif', fontSize: '1.45rem' }}>
                   {stream?.title || 'Live Stream'}
                 </h1>
-                <p style={{ margin: 0, color: '#D8CDE8', fontSize: '0.92rem' }}>
+                <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.92rem' }}>
                   {stream?.description || 'Interactive creator session on Elvooriq Live.'}
                 </p>
               </div>
@@ -291,7 +291,7 @@ const LiveWatchPage = () => {
             </div>
 
             {stream?.user && (
-              <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid #33283F', display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div
                   style={{
                     width: 42,
@@ -309,7 +309,7 @@ const LiveWatchPage = () => {
                 </div>
                 <div>
                   <strong>{stream.user.fullName}</strong>
-                  <div style={{ fontSize: '0.82rem', color: '#A7B8A1' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--color-success)' }}>
                     {stream.user.niche || 'Creator'} • {stream.user._count?.followers || 0} followers
                   </div>
                 </div>
@@ -317,7 +317,7 @@ const LiveWatchPage = () => {
             )}
 
             {reportOpen && (
-              <form onSubmit={handleReport} style={{ marginTop: 16, padding: 14, borderRadius: 12, background: '#141219', border: '1px solid #33283F' }}>
+              <form onSubmit={handleReport} style={{ marginTop: 16, padding: 14, borderRadius: 12, background: 'var(--color-bg-darker)', border: '1px solid var(--color-border)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                   <ShieldAlert size={16} color="#E66B4E" />
                   <strong>Report Stream or Behavior</strong>
@@ -329,7 +329,7 @@ const LiveWatchPage = () => {
                   <option value="Prohibited gambling/wagering solicitation">Prohibited gambling/wagering solicitation</option>
                 </select>
                 <button type="submit" className="el-btn-primary">Submit Report</button>
-                {reportStatus && <span style={{ marginLeft: 12, color: '#A7B8A1', fontSize: '0.86rem' }}>{reportStatus}</span>}
+                {reportStatus && <span style={{ marginLeft: 12, color: 'var(--color-success)', fontSize: '0.86rem' }}>{reportStatus}</span>}
               </form>
             )}
           </div>
@@ -344,20 +344,20 @@ const LiveWatchPage = () => {
 
           <div className="el-chat-messages">
             {messages.length === 0 ? (
-              <div style={{ color: '#A7B8A1', fontSize: '0.85rem', textAlign: 'center', marginTop: 24 }}>
+              <div style={{ color: 'var(--color-success)', fontSize: '0.85rem', textAlign: 'center', marginTop: 24 }}>
                 Welcome to the chat! Be respectful and follow community guidelines.
               </div>
             ) : (
               messages.map((m) => (
                 <div key={m.id} className={`el-chat-msg ${m.isAnnouncement ? 'announcement' : ''}`}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                    <span style={{ fontWeight: 600, color: m.isAnnouncement ? '#E66B4E' : '#D8CDE8', fontSize: '0.8rem' }}>
+                    <span style={{ fontWeight: 600, color: m.isAnnouncement ? '#E66B4E' : 'var(--color-text-muted)', fontSize: '0.8rem' }}>
                       {m.user?.fullName || 'Viewer'}
                     </span>
                     {canModerate && (
                       <button
                         onClick={() => socketRef.current?.emit('moderate-message', { sessionId: streamId, messageId: m.id })}
-                        style={{ background: 'none', border: 'none', color: '#A7B8A1', cursor: 'pointer', padding: 2 }}
+                        style={{ background: 'none', border: 'none', color: 'var(--color-success)', cursor: 'pointer', padding: 2 }}
                         title="Delete message"
                       >
                         <Trash2 size={13} />

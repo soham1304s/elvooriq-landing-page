@@ -82,12 +82,12 @@ const LiveExplorePage = () => {
 
           <div className="el-live-hero-panel">
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-              <ShieldCheck size={20} color="#A7B8A1" />
+              <ShieldCheck size={20} color="var(--color-success)" />
               <strong style={{ fontFamily: 'Manrope, sans-serif', fontSize: '1rem' }}>
                 Community-First &amp; Compliant
               </strong>
             </div>
-            <ul style={{ margin: 0, paddingLeft: 18, color: '#D8CDE8', fontSize: '0.88rem', lineHeight: 1.7 }}>
+            <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.7 }}>
               <li>100% free-to-play interactive games — zero entry fees, zero wagering</li>
               <li>Server-validated leaderboards, badges, and certificates</li>
               <li>Real-time moderated chat &amp; creator safety controls</li>
@@ -128,14 +128,14 @@ const LiveExplorePage = () => {
       </div>
 
       {loading ? (
-        <div className="el-card" style={{ textAlign: 'center', color: '#D8CDE8' }}>
+        <div className="el-card" style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>
           Loading live broadcasts...
         </div>
       ) : data.liveStreams.length === 0 ? (
         <div className="el-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
           <div>
             <h3 style={{ margin: '0 0 6px', fontFamily: 'Manrope, sans-serif' }}>No Creators Currently Live</h3>
-            <p style={{ margin: 0, color: '#D8CDE8', fontSize: '0.9rem' }}>
+            <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
               Be the first to start a live session from Creator Studio, or jump into the Play Zone and Challenge Arena right now.
             </p>
           </div>
@@ -162,7 +162,7 @@ const LiveExplorePage = () => {
                 <span className="el-badge">{stream.category || 'Live'}</span>
               </div>
               <h3 style={{ margin: '6px 0', fontFamily: 'Manrope, sans-serif', fontSize: '1.05rem' }}>{stream.title}</h3>
-              <p style={{ margin: 0, color: '#D8CDE8', fontSize: '0.85rem' }}>
+              <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
                 {stream.user?.fullName} {stream.user?.handle ? `(@${stream.user.handle})` : ''}
               </p>
             </Link>
@@ -187,7 +187,7 @@ const LiveExplorePage = () => {
             <Sparkles size={13} /> 5 FREE MINI-GAMES
           </span>
           <h3 style={{ margin: '0 0 8px', fontFamily: 'Manrope, sans-serif' }}>Interactive Play Zone</h3>
-          <p style={{ margin: '0 0 14px', color: '#D8CDE8', fontSize: '0.88rem', lineHeight: 1.55 }}>
+          <p style={{ margin: '0 0 14px', color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.55 }}>
             Play Quick Quiz, Word Challenge, Creator Trivia, Reaction Challenge, and Team Challenge with server-verified leaderboards.
           </p>
           <span style={{ color: '#E66B4E', fontWeight: 600, fontSize: '0.88rem' }}>Play Now →</span>
@@ -199,10 +199,10 @@ const LiveExplorePage = () => {
               <Trophy size={13} /> {ch.category}
             </span>
             <h3 style={{ margin: '0 0 8px', fontFamily: 'Manrope, sans-serif' }}>{ch.title}</h3>
-            <p style={{ margin: '0 0 14px', color: '#D8CDE8', fontSize: '0.88rem', lineHeight: 1.55 }}>
+            <p style={{ margin: '0 0 14px', color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.55 }}>
               {ch.description}
             </p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', color: '#A7B8A1' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', color: 'var(--color-success)' }}>
               <span>{ch._count?.participants || 0} joined</span>
               <span>{ch.rewardType.replace('_', ' ')}</span>
             </div>
@@ -226,10 +226,10 @@ const LiveExplorePage = () => {
                   <Calendar size={13} /> Scheduled
                 </span>
                 <h3 style={{ margin: '0 0 6px', fontFamily: 'Manrope, sans-serif', fontSize: '1.02rem' }}>{sch.title}</h3>
-                <p style={{ margin: '0 0 8px', color: '#D8CDE8', fontSize: '0.85rem' }}>
+                <p style={{ margin: '0 0 8px', color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
                   Host: {sch.user?.fullName || 'Creator'}
                 </p>
-                <div style={{ fontSize: '0.82rem', color: '#A7B8A1' }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--color-success)' }}>
                   {new Date(sch.scheduledFor).toLocaleString()}
                 </div>
               </div>
@@ -238,7 +238,7 @@ const LiveExplorePage = () => {
               <Link key={past.id} to={`/live/${past.id}`} className="el-card" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <span className="el-badge" style={{ marginBottom: 10 }}>Completed Stream</span>
                 <h3 style={{ margin: '0 0 6px', fontFamily: 'Manrope, sans-serif', fontSize: '1.02rem' }}>{past.title}</h3>
-                <p style={{ margin: 0, color: '#D8CDE8', fontSize: '0.85rem' }}>
+                <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>
                   {past.user?.fullName} • Peak {past.peakViewers || 0} viewers
                 </p>
               </Link>
@@ -280,7 +280,7 @@ const LiveExplorePage = () => {
                   </div>
                   <div>
                     <h4 style={{ margin: 0, fontFamily: 'Manrope, sans-serif' }}>{c.fullName}</h4>
-                    <div style={{ fontSize: '0.82rem', color: '#D8CDE8' }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>
                       {c.niche || c.platform || 'Creator'} • {c._count?.followers || 0} followers
                     </div>
                   </div>

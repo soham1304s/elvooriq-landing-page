@@ -130,7 +130,7 @@ const AdminLiveConsolePage = () => {
 
       {feedback && (
         <div className="el-card" style={{ borderColor: '#E66B4E', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CheckCircle2 size={18} color="#A7B8A1" />
+          <CheckCircle2 size={18} color="var(--color-success)" />
           <span>{feedback}</span>
         </div>
       )}
@@ -146,7 +146,7 @@ const AdminLiveConsolePage = () => {
               <strong style={{ fontSize: '0.88rem' }}>{f.key}</strong>
               {f.requiresLegalApproval && <Lock size={15} color="#E66B4E" />}
             </div>
-            <p style={{ fontSize: '0.8rem', color: '#D8CDE8', margin: '0 0 12px' }}>{f.description}</p>
+            <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', margin: '0 0 12px' }}>{f.description}</p>
             <button
               className={f.enabled ? 'el-btn-primary' : 'el-btn-secondary'}
               style={{ padding: '7px 12px', fontSize: '0.8rem' }}
@@ -165,13 +165,13 @@ const AdminLiveConsolePage = () => {
             <Radio size={17} color="#E66B4E" /> Active Streams ({overview.activeStreams.length})
           </h3>
           {overview.activeStreams.length === 0 ? (
-            <p style={{ color: '#A7B8A1', fontSize: '0.86rem' }}>No active streams right now.</p>
+            <p style={{ color: 'var(--color-success)', fontSize: '0.86rem' }}>No active streams right now.</p>
           ) : (
             overview.activeStreams.map((s) => (
-              <div key={s.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #2A2334' }}>
+              <div key={s.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--color-border)' }}>
                 <div>
                   <div style={{ fontWeight: 600 }}>{s.title}</div>
-                  <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>{s.user?.fullName} • {s.status}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>{s.user?.fullName} • {s.status}</div>
                 </div>
                 <button className="el-btn-primary" style={{ padding: '6px 10px', fontSize: '0.76rem' }} onClick={() => terminateStream(s.id)}>
                   Terminate
@@ -186,13 +186,13 @@ const AdminLiveConsolePage = () => {
             <Flag size={17} color="#E66B4E" /> Safety Reports ({overview.openReports.length})
           </h3>
           {overview.openReports.length === 0 ? (
-            <p style={{ color: '#A7B8A1', fontSize: '0.86rem' }}>No reports filed.</p>
+            <p style={{ color: 'var(--color-success)', fontSize: '0.86rem' }}>No reports filed.</p>
           ) : (
             overview.openReports.slice(0, 6).map((r) => (
-              <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #2A2334' }}>
+              <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--color-border)' }}>
                 <div>
                   <div style={{ fontWeight: 600 }}>{r.targetType}: {r.reason}</div>
-                  <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>Status: {r.status}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>Status: {r.status}</div>
                 </div>
                 {r.status === 'OPEN' && (
                   <button className="el-btn-secondary" style={{ padding: '6px 10px', fontSize: '0.76rem' }} onClick={() => resolveReport(r.id)}>
@@ -206,16 +206,16 @@ const AdminLiveConsolePage = () => {
 
         <div className="el-card">
           <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Award size={17} color="#A7B8A1" /> Non-Cash Reward Approvals ({overview.pendingRewards.length})
+            <Award size={17} color="var(--color-success)" /> Non-Cash Reward Approvals ({overview.pendingRewards.length})
           </h3>
           {overview.pendingRewards.length === 0 ? (
-            <p style={{ color: '#A7B8A1', fontSize: '0.86rem' }}>No pending reward approvals.</p>
+            <p style={{ color: 'var(--color-success)', fontSize: '0.86rem' }}>No pending reward approvals.</p>
           ) : (
             overview.pendingRewards.slice(0, 6).map((rw) => (
-              <div key={rw.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #2A2334' }}>
+              <div key={rw.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--color-border)' }}>
                 <div>
                   <div style={{ fontWeight: 600 }}>{rw.reward?.title}</div>
-                  <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>{rw.status}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>{rw.status}</div>
                 </div>
                 {rw.status === 'PENDING' && (
                   <button className="el-btn-primary" style={{ padding: '6px 10px', fontSize: '0.76rem' }} onClick={() => approveReward(rw.id)}>

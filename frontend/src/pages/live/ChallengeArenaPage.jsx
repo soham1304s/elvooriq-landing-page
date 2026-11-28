@@ -124,8 +124,8 @@ const ChallengeArenaPage = () => {
       </div>
 
       {feedback && (
-        <div className="el-card" style={{ borderColor: '#A7B8A1', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CheckCircle2 size={18} color="#A7B8A1" />
+        <div className="el-card" style={{ borderColor: 'var(--color-success)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <CheckCircle2 size={18} color="var(--color-success)" />
           <span>{feedback}</span>
         </div>
       )}
@@ -182,19 +182,19 @@ const ChallengeArenaPage = () => {
                 <span className="el-badge el-badge-sage">{ch.status}</span>
               </div>
               <h3 style={{ margin: '0 0 8px', fontFamily: 'Manrope, sans-serif' }}>{ch.title}</h3>
-              <p style={{ margin: '0 0 12px', color: '#D8CDE8', fontSize: '0.88rem', lineHeight: 1.55 }}>{ch.description}</p>
-              <div style={{ fontSize: '0.8rem', color: '#A7B8A1', marginBottom: 6 }}>
+              <p style={{ margin: '0 0 12px', color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.55 }}>{ch.description}</p>
+              <div style={{ fontSize: '0.8rem', color: 'var(--color-success)', marginBottom: 6 }}>
                 <strong>Criteria:</strong> {ch.evaluationCriteria}
               </div>
-              <div style={{ fontSize: '0.8rem', color: '#D8CDE8', marginBottom: 6 }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: 6 }}>
                 <strong>Reward:</strong> {ch.rewardTitle}
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#A7B8A1', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--color-success)', display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Calendar size={13} /> Ends {new Date(ch.endDate).toLocaleDateString()} • {ch._count?.participants || 0} joined
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: 8, marginTop: 16, paddingTop: 12, borderTop: '1px solid #33283F' }}>
+            <div style={{ display: 'flex', gap: 8, marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--color-border)' }}>
               <button className="el-btn-primary" style={{ flex: 1, justifyContent: 'center', padding: '9px 12px', fontSize: '0.84rem' }} onClick={() => joinChallenge(ch.id)}>
                 Join Free
               </button>

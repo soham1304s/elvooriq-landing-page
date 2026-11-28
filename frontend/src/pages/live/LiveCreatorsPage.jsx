@@ -43,7 +43,7 @@ const LiveCreatorsPage = () => {
       </div>
 
       {creators.length === 0 ? (
-        <div className="el-card" style={{ color: '#D8CDE8' }}>
+        <div className="el-card" style={{ color: 'var(--color-text-muted)' }}>
           No active creator profiles listed yet.
         </div>
       ) : (
@@ -70,17 +70,17 @@ const LiveCreatorsPage = () => {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <strong>{c.fullName}</strong>
-                      {c.isVerified && <CheckCircle2 size={15} color="#A7B8A1" />}
+                      {c.isVerified && <CheckCircle2 size={15} color="var(--color-success)" />}
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: '#D8CDE8' }}>{c.niche || c.platform || 'Creator'}</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>{c.niche || c.platform || 'Creator'}</div>
                   </div>
                 </div>
-                <p style={{ margin: '0 0 14px', color: '#D8CDE8', fontSize: '0.86rem', lineHeight: 1.5 }}>
+                <p style={{ margin: '0 0 14px', color: 'var(--color-text-muted)', fontSize: '0.86rem', lineHeight: 1.5 }}>
                   {c.bio || 'Independent creator on Elvooriq Live.'}
                 </p>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid #33283F' }}>
-                <span style={{ fontSize: '0.82rem', color: '#A7B8A1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid var(--color-border)' }}>
+                <span style={{ fontSize: '0.82rem', color: 'var(--color-success)' }}>
                   {c._count?.followers || 0} followers • {c._count?.liveSessions || 0} streams
                 </span>
                 {token && (

@@ -101,28 +101,28 @@ const CreatorEarningsPage = () => {
       </div>
 
       {feedback && (
-        <div className="el-card" style={{ borderColor: '#A7B8A1', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CheckCircle2 size={18} color="#A7B8A1" />
+        <div className="el-card" style={{ borderColor: 'var(--color-success)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <CheckCircle2 size={18} color="var(--color-success)" />
           <span>{feedback}</span>
         </div>
       )}
 
       <div className="el-card-grid" style={{ marginBottom: 28 }}>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>ACTIVE / TOTAL CONTRACTS</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>ACTIVE / TOTAL CONTRACTS</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>{data.summary.totalContracts}</div>
         </div>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>APPROVED COMPENSATION</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>APPROVED COMPENSATION</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>₹{data.summary.approvedCompensation}</div>
         </div>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>PENDING INVOICES</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>PENDING INVOICES</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif', color: '#E66B4E' }}>₹{data.summary.pendingInvoicesTotal}</div>
         </div>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>PAID TO DATE</div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif', color: '#A7B8A1' }}>₹{data.summary.paidTotal}</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>PAID TO DATE</div>
+          <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif', color: 'var(--color-success)' }}>₹{data.summary.paidTotal}</div>
         </div>
       </div>
 
@@ -159,7 +159,7 @@ const CreatorEarningsPage = () => {
           <tbody>
             {data.contracts.length === 0 ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center', color: '#D8CDE8', padding: 24 }}>
+                <td colSpan={5} style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: 24 }}>
                   No contracted campaigns assigned yet.
                 </td>
               </tr>
@@ -168,7 +168,7 @@ const CreatorEarningsPage = () => {
                 <tr key={c.id}>
                   <td>
                     <strong>{c.title}</strong>
-                    <div style={{ fontSize: '0.8rem', color: '#D8CDE8' }}>{c.scopeOfWork}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>{c.scopeOfWork}</div>
                   </td>
                   <td>{c.currency} {c.compensationAmount}</td>
                   <td><span className="el-badge">{c.status}</span></td>
@@ -212,7 +212,7 @@ const CreatorEarningsPage = () => {
           <tbody>
             {data.invoices.length === 0 ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center', color: '#D8CDE8', padding: 24 }}>
+                <td colSpan={5} style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: 24 }}>
                   No invoices issued yet.
                 </td>
               </tr>
@@ -222,7 +222,7 @@ const CreatorEarningsPage = () => {
                   <td><strong>{inv.invoiceNumber}</strong></td>
                   <td>{inv.currency} {inv.amount}</td>
                   <td>{inv.currency} {inv.tdsAmount}</td>
-                  <td><strong style={{ color: '#A7B8A1' }}>{inv.currency} {inv.netPayable}</strong></td>
+                  <td><strong style={{ color: 'var(--color-success)' }}>{inv.currency} {inv.netPayable}</strong></td>
                   <td><span className="el-badge">{inv.status}</span></td>
                 </tr>
               ))

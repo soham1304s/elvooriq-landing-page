@@ -271,8 +271,8 @@ const CreatorStudioPage = () => {
       </div>
 
       {feedback && (
-        <div className="el-card" style={{ borderColor: '#A7B8A1', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <CheckCircle2 size={18} color="#A7B8A1" />
+        <div className="el-card" style={{ borderColor: 'var(--color-success)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <CheckCircle2 size={18} color="var(--color-success)" />
           <span>{feedback}</span>
           {activeSession && (
             <Link to={`/live/${activeSession.id}`} className="el-btn-ghost" style={{ marginLeft: 'auto' }}>
@@ -285,20 +285,20 @@ const CreatorStudioPage = () => {
       {/* Real Creator Analytics Row */}
       <div className="el-card-grid" style={{ marginBottom: 24 }}>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>TOTAL STREAMS</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>TOTAL STREAMS</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>{analytics.totalStreams || 0}</div>
         </div>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>STREAMING HOURS</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>STREAMING HOURS</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif' }}>{analytics.totalStreamingHours || 0} hrs</div>
         </div>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>PEAK VIEWERS</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>PEAK VIEWERS</div>
           <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif', color: '#E66B4E' }}>{analytics.peakViewers || 0}</div>
         </div>
         <div className="el-card">
-          <div style={{ fontSize: '0.78rem', color: '#D8CDE8' }}>FOLLOWERS</div>
-          <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif', color: '#A7B8A1' }}>{analytics.followersCount || 0}</div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>FOLLOWERS</div>
+          <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'Manrope, sans-serif', color: 'var(--color-success)' }}>{analytics.followersCount || 0}</div>
         </div>
       </div>
 
@@ -408,14 +408,14 @@ const CreatorStudioPage = () => {
           <tbody>
             {myStreams.length === 0 ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center', color: '#D8CDE8', padding: 24 }}>
+                <td colSpan={5} style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: 24 }}>
                   No stream sessions recorded yet.
                 </td>
               </tr>
             ) : (
               myStreams.map((s) => (
                 <tr key={s.id}>
-                  <td><Link to={`/live/${s.id}`} style={{ color: '#F7F4EF' }}>{s.title}</Link></td>
+                  <td><Link to={`/live/${s.id}`} style={{ color: 'var(--color-text-primary)' }}>{s.title}</Link></td>
                   <td>{s.category}</td>
                   <td><span className="el-badge">{s.status}</span></td>
                   <td>{s.peakViewers || 0}</td>
