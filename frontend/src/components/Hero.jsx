@@ -60,19 +60,19 @@ const Hero = ({ animateHero }) => {
               and meaningful brand relationships.
             </motion.p>
 
-            {/* CTA Buttons: Discover Elvooriq + Start a conversation */}
+            {/* CTA Buttons: Enter ELVOORIQ LIVE + Discover Elvooriq */}
             <motion.div variants={fadeInUp} className="hero-buttons">
-              <a href="#about" className="btn-primary btn-large">
-                <span>Discover Elvooriq</span>
+              <Link to="/live" className="btn-primary btn-large">
+                <span>Enter ELVOORIQ LIVE</span>
                 <ArrowRight size={18} className="btn-icon" />
-              </a>
+              </Link>
 
               <a
-                href="#contact"
+                href="#about"
                 className="btn-watch-video btn-large"
                 style={{ textDecoration: 'none' }}
               >
-                <span>Start a conversation</span>
+                <span>Discover Elvooriq</span>
               </a>
             </motion.div>
 

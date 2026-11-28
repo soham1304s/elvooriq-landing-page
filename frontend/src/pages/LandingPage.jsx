@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import IntroLoader from '../components/IntroLoader';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
+import LiveShowcaseSection from '../components/LiveShowcaseSection';
 import AboutSection from '../components/AboutSection';
 import PillarsSection from '../components/PillarsSection';
 import ServicesSection from '../components/ServicesSection';
@@ -45,6 +46,7 @@ function LandingPage() {
       <Header />
       <main>
         <Hero animateHero={introComplete} />
+        <LiveShowcaseSection />
         <AboutSection />
         <PillarsSection />
         <ServicesSection />
