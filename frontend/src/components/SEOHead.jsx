@@ -95,10 +95,40 @@ const ROUTE_META = {
     title: 'Terms of Service | ELVOORIQ',
     description: 'Terms governing use of the Elvooriq website, creator portal, and intellectual property.',
     robots: 'index, follow'
+  },
+  '/live': {
+    title: 'ELVOORIQ LIVE | Interactive Creator Streaming & Community',
+    description: "Don't just watch. Be part of it. Discover live creators, play free social mini-games, and join community challenges on Elvooriq Live.",
+    robots: 'index, follow'
+  },
+  '/live/explore': {
+    title: 'Explore Live Streams | ELVOORIQ LIVE',
+    description: 'Browse currently live creators, upcoming scheduled streams, and community events on Elvooriq Live.',
+    robots: 'index, follow'
+  },
+  '/live/games': {
+    title: 'Play Zone — Free Social Mini-Games | ELVOORIQ LIVE',
+    description: 'Play Quick Quiz, Word Challenge, Creator Trivia, Reaction Challenge, and Team Challenge for free with server-verified leaderboards.',
+    robots: 'index, follow'
+  },
+  '/live/challenges': {
+    title: 'Challenge Arena & Community Events | ELVOORIQ LIVE',
+    description: 'Join free community and creator challenges with transparent evaluation criteria and non-cash recognition.',
+    robots: 'index, follow'
+  },
+  '/live/leaderboards': {
+    title: 'Community Leaderboards | ELVOORIQ LIVE',
+    description: 'View verified daily, weekly, and all-time rankings from Elvooriq Live Play Zone sessions.',
+    robots: 'index, follow'
+  },
+  '/live/creators': {
+    title: 'Creators Directory | ELVOORIQ LIVE',
+    description: 'Discover active creators hosting live streams and interactive sessions on Elvooriq Live.',
+    robots: 'index, follow'
   }
 };
 
-const NOINDEX_PREFIXES = ['/login', '/register', '/admin', '/workspace-portal', '/onboard'];
+const NOINDEX_PREFIXES = ['/login', '/register', '/admin', '/workspace-portal', '/onboard', '/creator', '/dashboard'];
 
 function upsertMeta(attr, key, content) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);

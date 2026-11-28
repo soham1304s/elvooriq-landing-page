@@ -30,6 +30,7 @@ const Header = () => {
           <Link to="/">Home</Link>
           <Link to="/company/about">About</Link>
           <Link to="/services/creator-management">Services</Link>
+          <Link to="/live" style={{ color: 'var(--color-primary)', fontWeight: 700 }}>ELVOORIQ LIVE</Link>
           <Link to="/company/blog">Insights</Link>
           <Link to="/company/contact">Contact</Link>
         </nav>
@@ -78,10 +79,12 @@ const Header = () => {
         {/* Mobile Dropdown Menu */}
         <div className={`mobile-dropdown ${mobileMenuOpen ? 'open' : ''}`}>
           <nav className="mobile-nav-links">
+            <Link to="/live" onClick={toggleMenu} style={{ color: 'var(--color-primary)', fontWeight: 700 }}>ELVOORIQ LIVE</Link>
+            <Link to="/live/games" onClick={toggleMenu}>Play Zone</Link>
+            <Link to="/live/challenges" onClick={toggleMenu}>Challenge Arena</Link>
             <Link to="/company/about" onClick={toggleMenu}>About</Link>
             <Link to="/services/creator-management" onClick={toggleMenu}>Services</Link>
-            <Link to="/company/creator-stories" onClick={toggleMenu}>Creators</Link>
-            <Link to="/company/blog" onClick={toggleMenu}>Blog</Link>
+            <Link to="/company/blog" onClick={toggleMenu}>Insights</Link>
             <Link to="/company/contact" onClick={toggleMenu}>Contact</Link>
             <div className="mobile-nav-actions">
               {isLandingPage && (

@@ -4,7 +4,10 @@ Disallow: /admin
 Disallow: /admin-panel
 Disallow: /admin-legacy
 Disallow: /admin/login
+Disallow: /admin/live
 Disallow: /workspace-portal
+Disallow: /dashboard
+Disallow: /creator/
 Disallow: /onboard/
 Disallow: /api/
 

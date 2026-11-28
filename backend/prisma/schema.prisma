@@ -110,6 +110,27 @@ model User {
   followers         CreatorFollow[]        @relation("CreatorFollowers")
   following         CreatorFollow[]        @relation("UserFollowing")
   dailyAnalytics    CreatorDailyAnalytics[]
+
+  // ELVOORIQ LIVE Relations (v11.0)
+  viewerSessions       StreamViewerSession[]
+  chatMessages         ChatMessage[]
+  chatModerations      ChatModeration[]       @relation("ModeratedUser")
+  issuedModerations    ChatModeration[]       @relation("ChatModerator")
+  notifications        Notification[]
+  blockedUsers         UserBlock[]            @relation("UserBlocker")
+  blockedByUsers       UserBlock[]            @relation("UserBlocked")
+  gameSessions         GameSession[]
+  gameScores           GameScore[]
+  hostedChallenges     Challenge[]            @relation("ChallengeHost")
+  challengeEntries     ChallengeParticipant[]
+  challengeSubmissions ChallengeSubmission[]
+  challengeResults     ChallengeResult[]
+  achievements         UserAchievement[]
+  creatorContracts     CreatorContract[]
+  creatorInvoices      CreatorInvoice[]
+  creatorPayments      CreatorPayment[]
+  reportsFiled         Report[]               @relation("ReportSubmitter")
+  adminAuditLogs       AdminAuditLog[]        @relation("AdminAuditActor")
 }
 
 model AuthenticationSession {
@@ -155,23 +176,35 @@ model CreatorStreamingSetting {
 }
 
 model LiveSession {
-  id              String   @id @default(uuid())
-  userId          String
-  title           String
-  description     String?
-  category        String?
-  visibility      String   @default("public")
+  id                 String   @id @default(uuid())
+  userId             String
+  title              String
+  description        String?
+  category           String?
+  visibility         String   @default("public")
+  thumbnailUrl       String?
+  streamMode         String   @default("webrtc") // webrtc, rtmp, youtube
+  roomCode           String?  @unique
+  viewerCount        Int      @default(0)
+  peakViewers        Int      @default(0)
+  isFeatured         Boolean  @default(false)
+  endedReason        String?
   youtubeBroadcastId String?
-  youtubeStreamId String?
-  status          String   @default("created") // created, starting, live, ending, ended, error
-  startTime       DateTime?
-  endTime         DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  analytics       LiveAnalytics[]
-  recordings      LiveRecording[]
-  events          LiveEvent[]
+  youtubeStreamId    String?
+  status             String   @default("created") // scheduled, preparing, created, starting, live, ending, ended, failed, cancelled
+  startTime          DateTime?
+  endTime            DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analytics          LiveAnalytics[]
+  recordings         LiveRecording[]
+  events             LiveEvent[]
+  viewerSessions     StreamViewerSession[]
+  chatMessages       ChatMessage[]
+  chatModerations    ChatModeration[]
+  gameSessions       GameSession[]
+  reports            Report[]
 }
 
 model LiveAnalytics {
@@ -1133,6 +1166,386 @@ model CreatorDailyAnalytics {
 
   @@unique([creatorId, date])
   @@index([creatorId])
+}
+
+// =========================================================================
+// ELVOORIQ LIVE: Feature Flags, Streaming, Chat, Games, Challenges, Contracts (v11.0)
+// =========================================================================
+
+model FeatureFlag {
+  id                    String    @id @default(uuid())
+  key                   String    @unique
+  enabled               Boolean   @default(false)
+  description           String?
+  requiresLegalApproval Boolean   @default(false)
+  legalApprovalRef      String?
+  updatedBy             String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model StreamViewerSession {
+  id            String      @id @default(uuid())
+  sessionId     String
+  userId        String?
+  viewerToken   String?
+  joinedAt      DateTime    @default(now())
+  leftAt        DateTime?
+  durationSec   Int         @default(0)
+  session       LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([sessionId])
+  @@index([userId])
+}
+
+model ChatMessage {
+  id             String      @id @default(uuid())
+  sessionId      String
+  userId         String
+  message        String
+  isAnnouncement Boolean     @default(false)
+  isPinned       Boolean     @default(false)
+  isDeleted      Boolean     @default(false)
+  deletedBy      String?
+  createdAt      DateTime    @default(now())
+  session        LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+  @@index([userId])
+}
+
+model ChatModeration {
+  id           String       @id @default(uuid())
+  sessionId    String?
+  targetUserId String
+  moderatorId  String
+  action       String       // MUTE, TIMEOUT, BAN, UNBAN
+  reason       String?
+  expiresAt    DateTime?
+  createdAt    DateTime     @default(now())
+  session      LiveSession? @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  targetUser   User         @relation("ModeratedUser", fields: [targetUserId], references: [id], onDelete: Cascade)
+  moderator    User         @relation("ChatModerator", fields: [moderatorId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, targetUserId])
+}
+
+model UserBlock {
+  id        String   @id @default(uuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+  blocker   User     @relation("UserBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked   User     @relation("UserBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // STREAM_LIVE, CHALLENGE_RESULT, CONTRACT_UPDATE, SYSTEM
+  title     String
+  body      String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}
+
+model Game {
+  id                 String        @id @default(uuid())
+  slug               String        @unique
+  title              String
+  category           String
+  description        String
+  rules              String
+  maxScorePerSession Int           @default(1000)
+  isActive           Boolean       @default(true)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  sessions           GameSession[]
+  scores             GameScore[]
+}
+
+model GameSession {
+  id               String       @id @default(uuid())
+  gameId           String
+  userId           String
+  streamSessionId  String?
+  teamName         String?
+  serverToken      String       @unique
+  questionsPayload String       @default("{}")
+  status           String       @default("ACTIVE") // ACTIVE, COMPLETED, EXPIRED, REJECTED
+  startedAt        DateTime     @default(now())
+  expiresAt        DateTime
+  completedAt      DateTime?
+  game             Game         @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  streamSession    LiveSession? @relation(fields: [streamSessionId], references: [id], onDelete: SetNull)
+  scoreRecord      GameScore?
+
+  @@index([gameId, userId])
+}
+
+model GameScore {
+  id            String      @id @default(uuid())
+  gameSessionId String      @unique
+  gameId        String
+  userId        String
+  score         Int
+  accuracy      Float       @default(0)
+  durationMs    Int         @default(0)
+  teamName      String?
+  verified      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  gameSession   GameSession @relation(fields: [gameSessionId], references: [id], onDelete: Cascade)
+  game          Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, score])
+  @@index([userId])
+}
+
+model Challenge {
+  id                 String                 @id @default(uuid())
+  slug               String                 @unique
+  title              String
+  description        String
+  category           String                 // CREATOR, COMMUNITY, QUIZ, CREATIVE, VIDEO, TEAM, EVENT
+  hostId             String?
+  startDate          DateTime
+  endDate            DateTime
+  resultDate         DateTime?
+  eligibility        String
+  rules              String
+  evaluationCriteria String
+  rewardType         String                 @default("DIGITAL_BADGE") // DIGITAL_BADGE, CERTIFICATE, RECOGNITION, SPONSOR_NON_CASH
+  rewardTitle        String
+  termsUrl           String?                @default("/terms-of-service")
+  status             String                 @default("OPEN") // DRAFT, OPEN, IN_PROGRESS, EVALUATING, COMPLETED, CANCELLED
+  isFeatured         Boolean                @default(false)
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+  host               User?                  @relation("ChallengeHost", fields: [hostId], references: [id], onDelete: SetNull)
+  participants       ChallengeParticipant[]
+  submissions        ChallengeSubmission[]
+  results            ChallengeResult[]
+  rewards            Reward[]
+
+  @@index([status, category])
+}
+
+model ChallengeParticipant {
+  id          String    @id @default(uuid())
+  challengeId String
+  userId      String
+  joinedAt    DateTime  @default(now())
+  challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, userId])
+}
+
+model ChallengeSubmission {
+  id              String    @id @default(uuid())
+  challengeId     String
+  userId          String
+  entryTitle      String
+  entryUrl        String?
+  entryNotes      String?
+  score           Float?
+  status          String    @default("SUBMITTED") // SUBMITTED, UNDER_REVIEW, APPROVED, REJECTED, DISPUTED
+  evaluatedBy     String?
+  evaluationNotes String?
+  disputeStatus   String?   // NONE, OPEN, RESOLVED
+  disputeNotes    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  challenge       Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([challengeId, userId])
+}
+
+model ChallengeResult {
+  id           String    @id @default(uuid())
+  challengeId  String
+  userId       String
+  rank         Int
+  score        Float
+  rewardStatus String    @default("PENDING_APPROVAL") // PENDING_APPROVAL, ISSUED, DECLINED
+  publishedAt  DateTime  @default(now())
+  challenge    Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, userId])
+}
+
+model Achievement {
+  id          String            @id @default(uuid())
+  slug        String            @unique
+  title       String
+  description String
+  badgeIcon   String            @default("Award")
+  category    String            @default("COMMUNITY")
+  createdAt   DateTime          @default(now())
+  awards      UserAchievement[]
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid())
+  userId        String
+  achievementId String
+  sourceType    String?     // GAME, CHALLENGE, STREAM
+  sourceId      String?
+  awardedAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+}
+
+model Reward {
+  id          String           @id @default(uuid())
+  challengeId String?
+  title       String
+  rewardType  String           @default("DIGITAL_BADGE") // DIGITAL_BADGE, CERTIFICATE, RECOGNITION, SPONSOR_NON_CASH
+  description String?
+  isCash      Boolean          @default(false) // Must remain false unless CASH_PRIZES_ENABLED is legally approved
+  createdAt   DateTime         @default(now())
+  challenge   Challenge?       @relation(fields: [challengeId], references: [id], onDelete: SetNull)
+  approvals   RewardApproval[]
+}
+
+model RewardApproval {
+  id          String   @id @default(uuid())
+  rewardId    String
+  userId      String
+  status      String   @default("PENDING") // PENDING, APPROVED, REJECTED, ISSUED
+  approvedBy  String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  reward      Reward   @relation(fields: [rewardId], references: [id], onDelete: Cascade)
+}
+
+model CreatorContract {
+  id                 String               @id @default(uuid())
+  creatorId          String
+  campaignId         String?
+  title              String
+  scopeOfWork        String
+  deliverablesSpec   String
+  compensationAmount Float
+  currency           String               @default("INR")
+  status             String               @default("CONTRACT_PENDING") // DRAFT, CONTRACT_PENDING, IN_PROGRESS, DELIVERABLES_SUBMITTED, UNDER_REVIEW, APPROVED, INVOICE_PENDING, PAYMENT_PROCESSING, PAID, DISPUTED, REJECTED
+  acceptedAt         DateTime?
+  approvedBy         String?
+  approvedAt         DateTime?
+  disputeReason      String?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  creator            User                 @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  deliverables       CreatorDeliverable[]
+  invoices           CreatorInvoice[]
+  payments           CreatorPayment[]
+
+  @@index([creatorId, status])
+}
+
+model CreatorDeliverable {
+  id              String          @id @default(uuid())
+  contractId      String
+  title           String
+  description     String?
+  proofUrl        String?
+  streamSessionId String?
+  status          String          @default("PENDING") // PENDING, SUBMITTED, APPROVED, REVISION_REQUIRED
+  submittedAt     DateTime?
+  reviewedBy      String?
+  reviewNotes     String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  contract        CreatorContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+}
+
+model CreatorInvoice {
+  id            String          @id @default(uuid())
+  contractId    String
+  creatorId     String
+  invoiceNumber String          @unique
+  amount        Float
+  taxAmount     Float           @default(0)
+  tdsAmount     Float           @default(0)
+  netPayable    Float
+  currency      String          @default("INR")
+  gstin         String?
+  panRef        String?
+  status        String          @default("PENDING") // PENDING, APPROVED, PAID, DISPUTED
+  issuedAt      DateTime        @default(now())
+  contract      CreatorContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  creator       User            @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  payment       CreatorPayment?
+
+  @@index([creatorId, status])
+}
+
+model CreatorPayment {
+  id            String          @id @default(uuid())
+  invoiceId     String          @unique
+  contractId    String
+  creatorId     String
+  amount        Float
+  currency      String          @default("INR")
+  paymentMethod String          @default("BANK_TRANSFER")
+  referenceId   String          @unique
+  status        String          @default("PROCESSING") // PROCESSING, PAID, FAILED, RECONCILED
+  processedBy   String?
+  processedAt   DateTime?
+  createdAt     DateTime        @default(now())
+  invoice       CreatorInvoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  contract      CreatorContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  creator       User            @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  @@index([creatorId, status])
+}
+
+model Report {
+  id              String       @id @default(uuid())
+  reporterId      String?
+  targetType      String       // STREAM, CHAT_MESSAGE, USER, SUBMISSION
+  targetId        String
+  streamSessionId String?
+  reason          String
+  details         String?
+  status          String       @default("OPEN") // OPEN, UNDER_REVIEW, RESOLVED, DISMISSED
+  resolvedBy      String?
+  resolutionNotes String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  reporter        User?        @relation("ReportSubmitter", fields: [reporterId], references: [id], onDelete: SetNull)
+  streamSession   LiveSession? @relation(fields: [streamSessionId], references: [id], onDelete: SetNull)
+
+  @@index([status, targetType])
+}
+
+model AdminAuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  details    String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation("AdminAuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
 }
 
 

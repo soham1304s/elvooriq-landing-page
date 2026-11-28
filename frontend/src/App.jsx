@@ -19,6 +19,17 @@ const EmployeeWorkspacePortal = lazy(() => import('./pages/EmployeeWorkspacePort
 const CandidateOnboardingPortal = lazy(() => import('./pages/CandidateOnboardingPortal'));
 const CreatorPortal = lazy(() => import('./pages/CreatorPortal'));
 
+// Lazy-loaded ELVOORIQ LIVE Platform Pages
+const LiveExplorePage = lazy(() => import('./pages/live/LiveExplorePage'));
+const LiveWatchPage = lazy(() => import('./pages/live/LiveWatchPage'));
+const PlayZonePage = lazy(() => import('./pages/live/PlayZonePage'));
+const ChallengeArenaPage = lazy(() => import('./pages/live/ChallengeArenaPage'));
+const LeaderboardsPage = lazy(() => import('./pages/live/LeaderboardsPage'));
+const LiveCreatorsPage = lazy(() => import('./pages/live/LiveCreatorsPage'));
+const CreatorStudioPage = lazy(() => import('./pages/live/CreatorStudioPage'));
+const CreatorEarningsPage = lazy(() => import('./pages/live/CreatorEarningsPage'));
+const AdminLiveConsolePage = lazy(() => import('./pages/live/AdminLiveConsolePage'));
+
 // Lazy-loaded Platform, Service, Company & Legal Pages
 const LiveStreamingPage = lazy(() => import('./pages/platform/LiveStreamingPage'));
 const AnalyticsPage = lazy(() => import('./pages/platform/AnalyticsPage'));
@@ -114,6 +125,57 @@ function App() {
                   <ProtectedRoute>
                     <CreatorPortal />
                   </ProtectedRoute>
+                }
+              />
+
+              {/* ELVOORIQ LIVE Routes */}
+              <Route path="/live" element={<LiveExplorePage />} />
+              <Route path="/live/explore" element={<LiveExplorePage />} />
+              <Route path="/live/games" element={<PlayZonePage />} />
+              <Route path="/live/challenges" element={<ChallengeArenaPage />} />
+              <Route path="/live/events" element={<ChallengeArenaPage />} />
+              <Route path="/live/leaderboards" element={<LeaderboardsPage />} />
+              <Route path="/live/creators" element={<LiveCreatorsPage />} />
+              <Route path="/live/:streamId" element={<LiveWatchPage />} />
+
+              <Route
+                path="/creator/studio"
+                element={
+                  <ProtectedRoute>
+                    <CreatorStudioPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/creator/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <CreatorStudioPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/creator/earnings"
+                element={
+                  <ProtectedRoute>
+                    <CreatorEarningsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/creator/campaigns"
+                element={
+                  <ProtectedRoute>
+                    <CreatorEarningsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/live"
+                element={
+                  <RoleRoute allowedRoles={['ADMIN', 'EMPLOYEE']}>
+                    <AdminLiveConsolePage />
+                  </RoleRoute>
                 }
               />
 

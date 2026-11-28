@@ -41,6 +41,7 @@ const creatorRoutes = require('./routes/creatorRoutes');
 const talentRoutes = require('./routes/talentRoutes');
 const liveRoutes = require('./modules/live/routes/live.routes');
 const liveSocket = require('./modules/live/socket/live.socket');
+const { seedElvooriqLive } = require('./modules/live/services/seedLive.service');
 const workspaceRoutes = require('./routes/workspaceRoutes');
 const taskRoutes = require('./routes/taskRoutes');
 const leadRoutes = require('./routes/leadRoutes');
@@ -260,6 +261,7 @@ const startServer = async () => {
 
   server.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
+    seedElvooriqLive();
   });
 };
 
