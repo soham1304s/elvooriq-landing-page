@@ -333,7 +333,7 @@ const CreatorStudioPage = () => {
 
           <form className="el-card" onSubmit={handleCreateAndGoLive} style={{ marginTop: 18 }}>
             <h3 style={{ marginTop: 0, fontFamily: 'Manrope, sans-serif' }}>Stream Details &amp; Go Live</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
+            <div className="el-studio-form-row" style={{ marginBottom: 12 }}>
               <input className="el-input" placeholder="Stream Title" required value={title} onChange={(e) => setTitle(e.target.value)} />
               <select className="el-select" value={category} onChange={(e) => setCategory(e.target.value)}>
                 <option value="Creator Talk & Q&A">Creator Talk &amp; Q&amp;A</option>
@@ -355,7 +355,7 @@ const CreatorStudioPage = () => {
             <h3 style={{ marginTop: 0, fontFamily: 'Manrope, sans-serif', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Calendar size={18} color="#E66B4E" /> Schedule Future Broadcast
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 10 }}>
+            <div className="el-studio-schedule-row">
               <input className="el-input" placeholder="Upcoming Stream Title" required value={scheduleTitle} onChange={(e) => setScheduleTitle(e.target.value)} />
               <input type="datetime-local" className="el-input" required value={scheduledFor} onChange={(e) => setScheduledFor(e.target.value)} />
               <button type="submit" className="el-btn-secondary">Schedule</button>

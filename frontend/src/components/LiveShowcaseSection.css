@@ -206,8 +206,31 @@
   }
 }
 
+@media (max-width: 768px) {
+  .live-home-showcase {
+    padding: 52px 0;
+  }
+
+  .live-home-header {
+    margin-bottom: 26px;
+  }
+}
+
 @media (max-width: 600px) {
   .live-home-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .live-home-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .live-home-btn-primary,
+  .live-home-btn-secondary {
+    width: 100%;
+    justify-content: center;
   }
 }
