@@ -8,13 +8,17 @@ import {
   Users,
   Video,
   Wallet,
-  ArrowLeft
+  ArrowLeft,
+  Sun,
+  Moon
 } from 'lucide-react';
+import { useTheme } from '../../context/ThemeContext';
 import logoImg from '../../assets/logo.png';
 import './ElvooriqLive.css';
 
 const LiveLayout = ({ children }) => {
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
   const user = (() => {
     try {
       return JSON.parse(localStorage.getItem('elvooriq_user') || 'null');
@@ -63,6 +67,16 @@ const LiveLayout = ({ children }) => {
           </nav>
 
           <div className="el-live-nav-actions">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="el-btn-ghost"
+              aria-label="Toggle theme"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              style={{ padding: '8px 10px' }}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             {user ? (
               <>
                 <Link to="/creator/studio" className="el-btn-primary" style={{ padding: '8px 14px', fontSize: '0.84rem' }}>

@@ -106,7 +106,7 @@ const LiveShowcaseSection = () => {
             <ShieldCheck size={17} />
             100% Free-to-Play Interactive Entertainment • Zero Wagering • Server-Verified Leaderboards
           </span>
-          <Link to="/live/leaderboards" style={{ color: '#F7F4EF', fontWeight: 600, textDecoration: 'none' }}>
+          <Link to="/live/leaderboards" className="live-home-trust-link">
             View Live Leaderboards →
           </Link>
         </div>
