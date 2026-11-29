@@ -237,7 +237,7 @@ const ContactPage = () => {
                 <div className="card-icon" style={{ width: '44px', height: '44px', marginBottom: 0 }}><Phone size={20} /></div>
                 <div>
                   <h4 style={{ color: '#F5F5F0', fontWeight: 600, fontSize: '0.9rem' }}>Agency Hotline</h4>
-                  <p style={{ color: '#A8A29A', fontSize: '0.88rem' }}>+1 (800) 555-ELVOORIQ</p>
+                  <p style={{ color: '#A8A29A', fontSize: '0.88rem' }}>+91 7665761616</p>
                 </div>
               </div>
 
